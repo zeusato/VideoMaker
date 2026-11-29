@@ -5,6 +5,8 @@ description: Sản xuất video ngắn (30–90 giây) hoàn toàn bằng code, 
 
 # Video AI — từ yêu cầu tới video thành phẩm
 
+**Lát cắt khoa học · Khi giao metadata hoặc phụ đề:** chuẩn bị gói Việt–Anh cho từng Long và từng Short theo [quy tắc phát hành song ngữ](references/phat-hanh-song-ngu.md).
+
 Bộ skill này là lớp quy trình đặt trên thư viện **lemo-opuscar** (github.com/lemomo-ai/lemo-opuscar). lemo-opuscar giữ phần nghề: 66 style, hướng dẫn đạo diễn, kỹ thuật dựng, công cụ render, sampler nhạc cụ, mux. Skill này thêm những gì thư viện không có: **tiếng Việt**, **giọng ElevenLabs và căn thời gian**, **chạy trên Windows**, và **các luật rút ra từ những lần làm thật**.
 
 > Trước khi làm video thật, đọc `ROADMAP.md`: vài phần chưa được kiểm chứng.
