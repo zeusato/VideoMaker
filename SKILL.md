@@ -95,7 +95,7 @@ Chi tiết tiếng Việt: `references/vietnamese.md`.
 - Trong lúc chờ giọng: `voice.mjs --estimate` ước lượng độ dài để dựng hình trước.
 - **Không có ElevenLabs (hết credit, gói Free):** OmniVoice nhân bản giọng, chạy trên GPU NVIDIA ở máy hoặc trên GPU Kaggle miễn phí. Đọc từng câu với `duration` cố định, giọng mẫu phải có lời khớp từng chữ. Xem `references/voice.md`, mục OmniVoice. Chỉ dùng khi luật giọng của dự án cho phép nhân bản giọng.
 
-Với Kaggle, ưu tiên agent tự chạy Run All trong editor, Quick Save kèm output và tải bằng CLI ghim đúng phiên bản vào thư mục run_id. Xem [quy trình Kaggle](references/kaggle-voice.md).
+Với Kaggle, ưu tiên agent tự chạy Run All trong editor, Quick Save kèm output và tải bằng CLI ghim đúng phiên bản vào thư mục run_id. Với T4 ×2, chia câu giữa hai worker và đối chiếu số câu từng GPU trong log. Xem [quy trình Kaggle](references/kaggle-voice.md).
 
 ### 6. Hình
 

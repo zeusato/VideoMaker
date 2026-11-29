@@ -55,6 +55,15 @@ Guard hiện chờ tối đa 45 phút mặc định, poll 20 giây. `--wait` c�
 
 Đã kiểm cú pháp CLI 2.2.5 tại máy. Ở thời điểm cập nhật, lần chạy interactive gp06 và khả năng tải theo version có bằng chứng riêng; chuỗi Quick Save có output → CLI ghim version còn chờ lần thử trọn vòng trên tài khoản dự án. Xem mục Kaggle tự động trong `docs/voicestudio-omnivoice.md` của Video-Studio để biết lệnh PowerShell và cách khôi phục.
 
+## Chia câu khi Kaggle cấp hai GPU
+
+Trong Video-Studio, sáu runner `films/*/Code/tools/voice_run.py` áp `enable_gpu_workers(nb)` sau các tùy chỉnh giọng, ASR, seed và retry của từng series. Với notebook độc lập của Bí mật đồ quen, sinh bằng `make_notebook.py <file.ipynb> --gpu-workers`. Phiên đã mở dùng mã đã đóng gói tại thời điểm tạo.
+
+- Một job nhiều câu cũng chia được. Cân theo thời lượng lời dự kiến, mỗi tiến trình chạy một phần trên GPU riêng, từ tổng hợp đến ASR và đọc lại. Gán `CUDA_VISIBLE_DEVICES` trước khi tiến trình con import PyTorch. Cả hai worker có thể cùng ghi `cuda:0` vì mỗi worker chỉ nhìn thấy một GPU. Một GPU hoặc một câu thì dùng một worker.
+- Giữ ID câu, giọng mẫu, seed, cấu hình và thứ tự khi nhập. Chia lại batch có thể làm waveform khác dù giữ seed. Kiểm đủ WAV và dòng ASR cho từng phần trước khi đóng gói kết quả toàn lượt.
+- Trong log, kiểm GPU thực được gán và số câu từng worker, thời gian TTS, ASR/đọc lại, tổng thời gian đến biên lai. Thanh GPU lúc đang tải model không đo được tốc độ tạo voice. So cùng nội dung và cấu hình với bản một GPU trước khi công bố mức tăng tốc.
+- Đã kiểm cục bộ bằng tiến trình đồng thời dùng thiết bị mô phỏng; chưa đo tốc độ hoặc VRAM thật trên hai T4. Chi tiết triển khai ở `docs/voicestudio-omnivoice.md` và `films/Bi mat do quen/Code/tools/voicestudio/gpu_shards.py` của Video-Studio.
+
 ## Tạo tiếng và soát
 
 - Luồng hiện tại dùng mẫu 9 giây, 32 bước, batch 8 câu độc lập. Duration theo lời/pace; không kéo tốc độ WAV đã có.
