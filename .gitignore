@@ -19,3 +19,6 @@
 *.mp3
 node_modules/
 .venv/
+
+# small pipeline-test clips of the skill's own styles
+!styles/*/pipeline-test.mp4

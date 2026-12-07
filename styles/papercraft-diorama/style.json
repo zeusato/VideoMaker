@@ -1,0 +1,14 @@
+{
+ "slug": "papercraft-diorama",
+ "en": "Papercraft Pop-up Diorama",
+ "category_en": "Materials & 3D",
+ "film": "pipeline test (placeholder valley)",
+ "line": "A printed page folds up into a dense paper world: cardstock pieces on hinges, soft coloured shadows, a tilt-shift macro lens looking down into it.",
+ "uses": ["Places and landscapes", "Ecosystems", "Infrastructure and processes in a landscape", "Story worlds"],
+ "dur": 10,
+ "house": true,
+ "based_on": "papercraft (github.com/xikhar/papercraft, MIT), vendored at vendor/papercraft",
+ "engine": "three.js r187 (local) + papercraft harness + lemo-bridge.js",
+ "preview": "../../vendor/papercraft/assets/gallery/autumn-farmland.jpg",
+ "film_file": "pipeline-test.mp4"
+}

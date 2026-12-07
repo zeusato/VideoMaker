@@ -36,7 +36,7 @@ Người dùng đã nêu tên style ngay từ đầu thì bỏ qua trang này.
 
 ## Trang chọn style hoạt động thế nào
 
-- Danh sách style lấy trực tiếp từ `$LIB/styles/*/style.json`, nên thư viện thêm style thì trang tự có.
+- Danh sách style lấy trực tiếp từ `$LIB/styles/*/style.json`, nên thư viện thêm style thì trang tự có. Sau đó là style riêng của skill (`$SKILL/styles/*/style.json`) và style người dùng đã lưu (`~/lemo-my-styles/*/style.json`), xếp lên đầu, có nhãn "style riêng". Ảnh và phim của chúng là file cục bộ, được chép vào `chon-style-assets/` cạnh trang.
 - Tên, mô tả, công dụng tiếng Việt và nhãn 2D/3D nằm ở `references/styles-vi.json`. Style mới chưa có ở đó sẽ hiện bằng tiếng Anh, và script in ra tên các style còn thiếu: bổ sung vào file để lần sau có tiếng Việt. Nhãn 2D/3D xác định bằng cách xem demo có dùng three.js không.
 - Ảnh và phim tải từ trang gallery của thư viện (`lemomo-ai.github.io/lemo-opuscar/img/<slug>_0.jpg`, `/films/<slug>.mp4`). Bản sparse clone không có ảnh và phim, nên trang **cần mạng**.
 - Phim mẫu là phim của thư viện. Nói rõ với người dùng: video của họ giữ ngôn ngữ hình ảnh và âm thanh của style, nhưng câu chuyện, bố cục và cú máy sẽ khác (DIRECTOR yêu cầu khác demo ít nhất 4/6 yếu tố).

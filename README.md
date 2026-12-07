@@ -4,7 +4,7 @@ Sản xuất video ngắn **hoàn toàn bằng code**, có giọng đọc tiến
 
 ![Lãi kép](examples/lai-kep/poster.jpg)
 
-Skill là lớp quy trình đặt trên thư viện style [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar). Repo này **không** chứa lemo-opuscar; skill hướng dẫn agent clone thư viện về và dùng nó. Phần skill thêm vào:
+Skill là lớp quy trình đặt trên thư viện style [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar). Repo này **không** chứa lemo-opuscar; skill hướng dẫn agent clone thư viện về và dùng nó. Style riêng của skill thì gộp sẵn trong repo, cài skill là có: hiện có `papercraft-diorama` (diorama giấy gấp, bộ nghề từ [papercraft](https://github.com/xikhar/papercraft), MIT, ở `vendor/papercraft/`). Phần skill thêm vào:
 
 - tiếng Việt: chuẩn hoá số và mã cổ phiếu, font, phụ đề;
 - giọng ElevenLabs: tạo trên web hoặc qua API, căn thời gian từng từ, đặt câu lên lưới nhạc;
@@ -39,7 +39,7 @@ Trong Claude Code, ở thư mục làm việc (workspace):
 Agent đi theo [SKILL.md](SKILL.md):
 
 1. Brief: một lượt hỏi, gồm nơi đăng và khổ hình (16:9, 9:16, 4:5, 1:1).
-2. Chọn style trên trang trực quan: phim mẫu của 66 style, mô tả tiếng Việt, 2–3 gợi ý cho chủ đề.
+2. Chọn style trên trang trực quan: phim mẫu của 66 style lemo và các style riêng, mô tả tiếng Việt, 2–3 gợi ý cho chủ đề.
 3. Viết treatment.
 4. Kịch bản có cue.
 5. Làm giọng.
@@ -55,7 +55,10 @@ Agent đi theo [SKILL.md](SKILL.md):
 SKILL.md                quy trình chính
 references/             cài đặt, lemo-opuscar, chọn style, khổ hình, giọng, tiếng Việt, review, chia việc, bài học
 scripts/                setup.sh, env.sh, styles.mjs (trang chọn style), normalize.mjs, lexicon.json,
-                        narration.mjs, voice.mjs, eleven.mjs, fonts.mjs, export.mjs
+                        narration.mjs, voice.mjs, eleven.mjs, fonts.mjs, export.mjs,
+                        papercraft.mjs (khởi tạo phim style papercraft-diorama)
+styles/                 style riêng của skill: STYLE.md, style.json, template/ (papercraft-diorama)
+vendor/papercraft/      bộ nghề papercraft gộp sẵn, ghim commit (UPSTREAM.md), three.js r187 cục bộ
 templates/              script.json, timeline.js, voice-brief.md, build.sh, TREATMENT.md, FACTS.md
 examples/lai-kep/       phim mẫu (mã nguồn, không có audio/video): Data Physicalization, 43 giây
 ROADMAP.md              việc cần làm trước khi dùng thật
@@ -74,6 +77,7 @@ cd <workspace>/films && cp -r ~/.claude/skills/video-ai/examples/lai-kep . && sh
 ## Giấy phép tài nguyên
 
 - lemo-opuscar: MIT (code), CC BY 4.0 (phim demo của họ).
+- papercraft (`vendor/papercraft/`): MIT, Copyright (c) 2026 Shikhar; three.js r187: MIT. Giữ nguyên các file `LICENSE`.
 - Font: OFL.
 - Mẫu nhạc cụ và HDRI: CC0.
 - Chi tiết ở [examples/lai-kep/CREDITS](examples/lai-kep/CREDITS).

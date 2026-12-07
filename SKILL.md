@@ -7,7 +7,7 @@ description: Sản xuất video tiếng Việt bằng code với lemo-opuscar; t
 
 **Lát cắt khoa học · Khi giao metadata hoặc phụ đề:** chuẩn bị gói Việt–Anh cho từng Long và từng Short theo [quy tắc phát hành song ngữ](references/phat-hanh-song-ngu.md).
 
-Bộ skill này là lớp quy trình đặt trên thư viện **lemo-opuscar** (github.com/lemomo-ai/lemo-opuscar). lemo-opuscar giữ phần nghề: 66 style, hướng dẫn đạo diễn, kỹ thuật dựng, công cụ render, sampler nhạc cụ, mux. Skill này thêm những gì thư viện không có: **tiếng Việt**, **giọng ElevenLabs và căn thời gian**, **chạy trên Windows**, và **các luật rút ra từ những lần làm thật**.
+Bộ skill này là lớp quy trình đặt trên thư viện **lemo-opuscar** (github.com/lemomo-ai/lemo-opuscar). lemo-opuscar giữ phần nghề: 66 style, hướng dẫn đạo diễn, kỹ thuật dựng, công cụ render, sampler nhạc cụ, mux. Skill này thêm những gì thư viện không có: **tiếng Việt**, **giọng ElevenLabs và căn thời gian**, **chạy trên Windows**, và **các luật rút ra từ những lần làm thật**. Ngoài 66 style của lemo, skill mang theo **style riêng** ở `styles/` (hiện có `papercraft-diorama`, bộ nghề gộp sẵn ở `vendor/papercraft/`), render qua lemo như style thường.
 
 > Trước khi làm video thật, đọc `ROADMAP.md`: vài phần chưa được kiểm chứng.
 
@@ -78,9 +78,11 @@ node "$SKILL/scripts/styles.mjs" --lib "$LIB" --out films/chon-style.html --topi
   --pick "<slug>=<lý do gắn với chủ đề>|<slug>=<lý do>|<slug>=<lý do>"
 ```
 
-Trang có ảnh khung và phim mẫu của cả 66 style, mô tả tiếng Việt, nhãn 2D/3D và "cần tư liệu thật", bộ lọc, và nút chép `Chọn style: <slug>` để dán vào chat. Người dùng đã nêu tên style thì bỏ qua bước này.
+Trang có ảnh khung và phim mẫu của cả 66 style lemo, cộng các **style riêng của skill** (`styles/`, hiện có `papercraft-diorama`) và style riêng người dùng đã lưu (`~/lemo-my-styles/`), mô tả tiếng Việt, nhãn 2D/3D và "cần tư liệu thật", bộ lọc, và nút chép `Chọn style: <slug>` để dán vào chat. Người dùng đã nêu tên style thì bỏ qua bước này.
 
 Khi đã chọn: đọc kỹ `$LIB/styles/<slug>/STYLE.md`, vì đó là luật cố định của style và phải giữ nguyên toàn bộ. Sau đó tải tài nguyên style cần (`setup.sh assets …`).
+
+Style riêng của skill: luật nằm ở `$SKILL/styles/<slug>/STYLE.md`, không có trong `$LIB`. Với `papercraft-diorama` (diorama giấy gấp, three.js, cần GPU): khởi tạo thư mục phim bằng `node "$SKILL/scripts/papercraft.mjs" init <thư mục code>`; bộ nghề nằm sẵn trong skill (`vendor/papercraft/`, không cần mạng); render, giọng, nhạc, phụ đề vẫn qua lemo.
 
 ### 3. Treatment
 
@@ -111,7 +113,7 @@ Với Kaggle, ưu tiên agent tự chạy Run All trong editor, Quick Save kèm 
 
 ### 6. Hình
 
-- Theo `STYLE.md`. Sau khi có treatment thì tải mã nguồn demo (`sh "$SKILL/scripts/setup.sh" demo <slug>`, ra `$LIB/styles/<slug>/demo/`) và học kỹ thuật từ đó: set, rig, shader, reading kit, mix. Không lấy câu chuyện, shot hay timeline của demo.
+- Theo `STYLE.md`. Style riêng của skill không có demo trong `$LIB`: học từ `vendor/<bộ nghề>/` và `template/` của style. Với style lemo: sau khi có treatment thì tải mã nguồn demo (`sh "$SKILL/scripts/setup.sh" demo <slug>`, ra `$LIB/styles/<slug>/demo/`) và học kỹ thuật từ đó: set, rig, shader, reading kit, mix. Không lấy câu chuyện, shot hay timeline của demo.
 - Trang phim đọc `out/cues.json` và `timeline.js`. Mọi mốc lấy từ cue, từ `T` trên lưới, hoặc từ hàm thời gian.
 - Bố cục tính từ `innerWidth` × `innerHeight`, không gõ cứng kích thước. Khổ dọc thì dựng lại bố cục, không thu nhỏ bản ngang. Giữ chữ và phụ đề trong vùng an toàn của khổ (`references/formats.md`). Ảnh thử render với `--size <SIZE>`.
 - Render style frame trước (`still.mjs`), ghép contact sheet, tự soát theo STYLE.md và `references/lessons.md`.
