@@ -1,6 +1,6 @@
 ---
 name: video-ai
-description: Sản xuất video ngắn (30–90 giây) hoàn toàn bằng code, giọng đọc tiếng Việt, phụ đề, nhạc và tiếng động — từ một yêu cầu tới file MP4 thành phẩm. Dùng khi người dùng muốn làm video, clip, short, reel, video giải thích, video dữ liệu hoặc tài chính, "dựng video bằng code", "làm video từ kịch bản", hoặc tiếp tục một dự án trong thư mục films/. Engine là thư viện style lemo-opuscar (render(t) + Chrome headless + ffmpeg); giọng ElevenLabs, căn thời gian bằng forced alignment.
+description: Sản xuất video tiếng Việt bằng code với lemo-opuscar; tạo poster/thumbnail, metadata và phân tích hiệu quả đăng video dựa trên Analytics. Dùng khi làm hoặc tiếp tục phim/Shorts/Reels trong films/, thiết kế bìa cho video, audit kênh YouTube/TikTok, hoặc thử tiêu đề và thumbnail. Giữ luật nhận diện, thời lượng và giọng của dự án; riêng Codex dùng skill imagegen khi tạo/chỉnh poster hoặc thumbnail raster.
 ---
 
 # Video AI — từ yêu cầu tới video thành phẩm
@@ -11,6 +11,16 @@ Bộ skill này là lớp quy trình đặt trên thư viện **lemo-opuscar** (
 
 > Trước khi làm video thật, đọc `ROADMAP.md`: vài phần chưa được kiểm chứng.
 
+## Chọn đúng phần việc trước khi chuẩn bị máy
+
+Luật dự án/series và yêu cầu của Đại ca được ưu tiên trước các mặc định của skill. Độ dài, giọng, nhận diện và style đã chốt không được tự đổi theo một ví dụ trong skill.
+
+- **Sản xuất hoặc dựng lại phim:** đi theo quy trình dựng bên dưới; khi đến ảnh bìa, đọc thêm [references/posters-and-thumbnails.md](references/posters-and-thumbnails.md).
+- **Chỉ tạo/chỉnh poster, ảnh bìa hoặc thumbnail:** đọc [references/posters-and-thumbnails.md](references/posters-and-thumbnails.md); bỏ các bước cài engine, TTS, dựng nhạc và render phim không liên quan. **Riêng Codex phải đọc và dùng skill imagegen, ưu tiên công cụ tạo ảnh tích hợp.** Quy định công cụ này không áp đặt lên agent khác.
+- **Audit kênh, nghiên cứu trend, lịch đăng, tiêu đề hoặc metadata:** đọc [references/publishing-and-discovery.md](references/publishing-and-discovery.md). Đo trước khi kết luận; tách dữ kiện, giả thuyết và phép thử. Tạo bìa hoặc audit không tự bao gồm quyền thay bài trên nền tảng.
+- **Video bám tin thời sự (series Khoa học thời sự hoặc tương tự):** đọc thêm [references/thoi-su.md](references/thoi-su.md) trước khi viết treatment: chọn tin, dữ kiện có hạn dùng, số liệu trên hình, tư liệu sạch giấy phép, lời đọc hai lớp.
+- **Bìa khung 0 và thumbnail quảng bá là hai loại tài sản:** giữ quy ước của dự án. Bìa phải trùng khung 0 thì thiết kế trước và đưa vào phim; thumbnail riêng cho phim đã có phải lưu tên khác, không âm thầm thay poster/khung 0.
+
 ## Nguyên tắc (không thương lượng)
 
 1. **Phim được chấm theo thứ tự: âm thanh → nhịp → máy quay → đạo diễn.** Khung hình đẹp chỉ là điểm xuất phát (lemo-opuscar `DIRECTOR.md`).
@@ -19,7 +29,7 @@ Bộ skill này là lớp quy trình đặt trên thư viện **lemo-opuscar** (
 4. **Số liệu phải có nguồn hoặc công thức** trong `FACTS.md`. Ví dụ minh hoạ phải nói rõ là minh hoạ trên màn hình.
 5. **Một vòng sửa** sau review, rồi giao. Ghi chú của người dùng sau khi giao là vòng mới.
 
-## Chuẩn bị máy (tự động, mỗi lần nhận yêu cầu)
+## Chuẩn bị máy (khi cần sản xuất/render phim)
 
 Chi tiết: `references/setup.md`. Chạy từ workspace (thư mục Claude Code đang mở):
 
@@ -107,6 +117,10 @@ Với Kaggle, ưu tiên agent tự chạy Run All trong editor, Quick Save kèm 
 - Render style frame trước (`still.mjs`), ghép contact sheet, tự soát theo STYLE.md và `references/lessons.md`.
 - Có chế độ nháp (`?q=draft`) cho các vòng review (`references/setup.md`, phần tốc độ).
 
+### 6b. Poster và thumbnail
+
+Đọc [references/posters-and-thumbnails.md](references/posters-and-thumbnails.md). Thiết kế theo nội dung thật và nhận diện đã duyệt; Codex dùng skill imagegen. Soát dấu tiếng Việt, cơ chế khoa học và độ rõ khi thu nhỏ. Nếu poster là khung 0, đưa ảnh đã chốt vào phim; nếu chỉ làm thumbnail riêng, lưu phiên bản độc lập. Không coi ảnh đẹp là bằng chứng đã tăng CTR.
+
 ### 7. Âm thanh
 
 `mix.py` (mẫu trong `examples/lai-kep/`):
@@ -134,7 +148,7 @@ Gom mọi lỗi, sửa trong **một** lượt, kiểm lại một lần.
 
 Trong `films/<tên>/`:
 
-- `<tên>.mp4` và `poster.jpg`.
+- `<tên>.mp4` và `poster.jpg` theo quy ước khung 0 của dự án. Thumbnail quảng bá riêng: bản master, bản đăng có phiên bản, prompt/manifest và ảnh soát cỡ nhỏ theo `references/posters-and-thumbnails.md`.
 - `captions/<tên>.srt`. **Không bao giờ để cạnh file `.mp4`**: trình phát sẽ tự nạp và nhân đôi phụ đề đã in trong hình.
 - `TREATMENT.md`, `FACTS.md`, `CREDITS`, `build.sh`.
 

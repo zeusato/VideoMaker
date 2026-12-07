@@ -132,7 +132,7 @@ document.addEventListener('click', e => { const c = e.target.closest('.card'); i
 function open(s) {
   cur = s; $('dName').textContent = s.vi; $('dEn').textContent = s.en + ' · phim mẫu "' + s.film + '"';
   $('dLine').textContent = s.line; $('dTags').innerHTML = tags(s) + '<span class="tag">hợp với: ' + esc(s.uses) + '</span>';
-  $('dCode').textContent = msg(s); const v = $('vid'); v.poster = img(s); v.src = D.site + '/films/' + s.slug + '.mp4';
+  $('dCode').textContent = msg(s); const v = $('vid'); v.poster = img(s); v.src = 'https://github.com/lemomo-ai/lemo-opuscar/releases/download/films/' + s.slug + '.mp4';
   $('dlg').showModal(); v.play().catch(() => {});
 }
 const msg = s => 'Chọn style: ' + s.slug + ' (' + s.vi + ')';
