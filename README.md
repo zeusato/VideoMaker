@@ -31,7 +31,7 @@ Thư viện nằm ở `<workspace>/vendor/lemo-opuscar`, phim ở `<workspace>/f
 
 - **Mọi máy cùng một engine:** `setup.sh` cài lemo-opuscar đúng commit ghi trong `scripts/lemo.ref` (bản mọi phim đã dựng), không theo `main`. Muốn thử bản mới: `LEMO_REF=main sh …/setup.sh`, soát ảnh tĩnh của một phim đang làm, rồi mới sửa `lemo.ref`.
 - **Style riêng gộp sẵn:** `papercraft-diorama` (bộ nghề ở `vendor/papercraft/`, three.js cục bộ) không cần tải gì thêm.
-- **Codex:** nối cùng thư mục vào `~/.agents/skills/video-ai` (Windows, PowerShell: `New-Item -ItemType Junction "$HOME\.agents\skillsideo-ai" -Target "$HOME\.claude\skillsideo-ai"`).
+- **Codex:** nối cùng thư mục vào `~/.agents/skills/video-ai` (Windows, PowerShell: `New-Item -ItemType Junction "$HOME\.agents\skills\video-ai" -Target "$HOME\.claude\skills\video-ai"`).
 
 Key ElevenLabs đặt trong biến `ELEVENLABS_API_KEY`, hoặc file `.env` ở thư mục dự án hay thư mục cha. Key cần quyền `text_to_speech` và `forced_alignment`. **Không commit file `.env`.**
 
