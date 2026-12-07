@@ -89,6 +89,10 @@ git clone https://github.com/zeusato/VideoMaker.git ~/.claude/skills/video-ai
 
 Sau đó, trong workspace, nói với Claude Code: "chuẩn bị máy để làm video". Agent sẽ chạy bước 1–3 ở trên.
 
+- lemo-opuscar được ghim ở commit trong `scripts/lemo.ref`, nên máy mới có đúng engine của máy cũ; `setup.sh` in ra `✓ lemo-opuscar <commit> (pin: …)`. `LEMO_REF=main` để theo bản mới nhất trong một lần chạy.
+- Style riêng của skill (`styles/`, bộ nghề `vendor/`) nằm sẵn trong repo skill: cài skill là có.
+- Codex dùng chung skill: nối `~/.agents/skills/video-ai` tới cùng thư mục (junction trên Windows).
+
 ## Bẫy trên Windows
 
 - Các script `.sh` chạy bằng `sh` của Git Bash. `scripts/env.sh` (mọi `build.sh` đều nạp file này) tự thêm Python và ffmpeg do winget cài vào PATH, trỏ `PLAYWRIGHT_CHROME` tới Chrome có sẵn, và bật `PYTHONUTF8=1`.

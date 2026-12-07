@@ -24,9 +24,14 @@ Sau đó, trong workspace, nói với Claude Code "chuẩn bị máy để làm 
 ```sh
 sh ~/.claude/skills/video-ai/scripts/setup.sh          # kiểm tra Git, Node 20+, Python 3.11+, ffmpeg 7+; tải lemo-opuscar
 sh ~/.claude/skills/video-ai/scripts/setup.sh deps     # gói của engine, khoảng 350 MB
+sh ~/.claude/skills/video-ai/scripts/setup.sh all      # hoặc một lượt: thư viện, deps, HDRI và 3 bộ nhạc cụ (~1,5 GB)
 ```
 
 Thư viện nằm ở `<workspace>/vendor/lemo-opuscar`, phim ở `<workspace>/films/<tên>/`. HDRI và mẫu nhạc cụ tải theo style (`setup.sh assets …`). Chi tiết: [references/setup.md](references/setup.md).
+
+- **Mọi máy cùng một engine:** `setup.sh` cài lemo-opuscar đúng commit ghi trong `scripts/lemo.ref` (bản mọi phim đã dựng), không theo `main`. Muốn thử bản mới: `LEMO_REF=main sh …/setup.sh`, soát ảnh tĩnh của một phim đang làm, rồi mới sửa `lemo.ref`.
+- **Style riêng gộp sẵn:** `papercraft-diorama` (bộ nghề ở `vendor/papercraft/`, three.js cục bộ) không cần tải gì thêm.
+- **Codex:** nối cùng thư mục vào `~/.agents/skills/video-ai` (Windows, PowerShell: `New-Item -ItemType Junction "$HOME\.agents\skillsideo-ai" -Target "$HOME\.claude\skillsideo-ai"`).
 
 Key ElevenLabs đặt trong biến `ELEVENLABS_API_KEY`, hoặc file `.env` ở thư mục dự án hay thư mục cha. Key cần quyền `text_to_speech` và `forced_alignment`. **Không commit file `.env`.**
 
