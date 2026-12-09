@@ -1,3 +1,5 @@
+// LEGACY sample VO below starts on fixed beats. Video-Studio must derive VO from actual narration offsets;
+// never copy this placement or insert silence to fit music. See references/voice.md.
 // The single source of timing. BPM grid; narration lines start on it (VO); picture beats (T) sit on it.
 // Word-level cues come from out/cues.json (scripts/voice.mjs). Never put absolute seconds in the picture code:
 // use q(bar, beat), T.*, or the cues.

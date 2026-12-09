@@ -1,5 +1,7 @@
 # Cài đặt và tốc độ render
 
+Với workspace đã có môi trường chạy được, kiểm phần còn thiếu trước; không chạy setup để tự cập nhật vendor mỗi tập. Luật repo và quyền đã có ưu tiên hơn lượt hỏi/cài mặc định dưới đây. Máy hiện tại dùng chung skill ở `D:/Dev/Video AI/video-ai-skill`, Claude nối qua `~/.claude/skills/video-ai`, Codex qua `~/.agents/skills/video-ai`. Thiết lập Kaggle: [kaggle-voice.md](kaggle-voice.md).
+
 ## Bức tranh chung
 
 Skill cần ba lớp. Agent tự cài lớp 2 và 3 bằng `scripts/setup.sh`; lớp 1 thì **hỏi người dùng trước** rồi mới cài.
@@ -41,7 +43,7 @@ Skill này chỉ dùng module có sẵn của Node, không có `package.json` ri
 
 Chạy từ workspace. `SKILL` là thư mục skill, thường là `~/.claude/skills/video-ai`.
 
-**1. Kiểm tra và tải thư viện** (nhanh, chạy ngay khi nhận yêu cầu làm video):
+**1. Kiểm tra và tải thư viện** (chỉ khi workspace chưa có engine hoặc cần bổ sung đã xác định):
 
 ```sh
 sh "$SKILL/scripts/setup.sh"

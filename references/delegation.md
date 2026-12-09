@@ -1,5 +1,7 @@
 # Chia việc giữa các agent
 
+Chỉ áp dụng khi người dùng hoặc quy định áp dụng cho phép chia agent. Mọi worker đọc AGENTS/nhận diện/series; không cùng sửa một tập hoặc dùng chung output. Tài khoản Kaggle vẫn tuần tự dưới khóa chung, kiểm lại trước push; xem [kaggle-voice.md](kaggle-voice.md).
+
 ## Kết quả thử nghiệm (11/2026)
 
 | Bài | Claude | GPT-6 Astra | Kết luận |
@@ -17,7 +19,7 @@
   1. Hợp đồng kỹ thuật: tất định, không `Date.now`/`Math.random`/CSS animation, chỉ một file.
   2. **Cấm số giây tuyệt đối**, mọi mốc tính từ `s.cues`, `s.start`, `s.end`.
   3. Danh sách chữ được phép, không thêm chữ khác.
-  4. Cỡ chữ tối thiểu: 28px cho nhãn, 36–40px cho phụ đề.
+  4. Cỡ chữ tối thiểu theo khổ/series; ví dụ chung 16:9 là 28px cho nhãn, 36–40px phụ đề. Không áp các số này cho khổ dọc Video-Studio.
   5. Trạng thái đầu cảnh phải trung tính (ví dụ chứng khoán không được "đang tăng" trước khi câu chuyện bắt đầu).
   6. Vùng an toàn, màu, nhân vật lấy từ kit dùng chung.
   7. Số lần render tối đa, và cách tự kiểm.

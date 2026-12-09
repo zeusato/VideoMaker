@@ -1,5 +1,7 @@
 # Bản hướng dẫn đọc: "<Tên phim>" (khoảng <N> giây)
 
+> Mẫu cho nhánh bản thu ElevenLabs, không tự gọi TTS. Chỉ dùng `[pause]`, không tag cảm xúc; số trong lời phải bằng chữ/đã soát lexicon. Tốc độ theo nội dung và quyết định trước thu, không kéo nhanh MP3 đã giao. Tag `[pace N]`/`[pause N]` của parser OmniVoice không dán vào ElevenLabs.
+
 **Dán vào:** ElevenLabs → Text to Speech (giao diện web)
 **Giọng:** `<VOICE_ID>`
 **Model:** Eleven v3

@@ -1,4 +1,7 @@
 #!/bin/sh
+# LEGACY example: not the current Video-Studio production preset.
+# For that project use its approved episode build (PNG/lossless, no mux grain, AAC256, frame-0 cover).
+# This template retains the historical grid/mux/poster behavior; read SKILL.md before reuse.
 # One command for a film project:
 #   [tools/data.mjs] → voice (scripts/voice.mjs) → fonts (when missing) → events → picture → mix → master
 #   → captions/<name>.srt → reading check → poster

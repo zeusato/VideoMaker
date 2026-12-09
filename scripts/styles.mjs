@@ -13,6 +13,7 @@ const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k);
 const LIB = path.resolve(opt('--lib', process.env.LIB || 'vendor/lemo-opuscar'));
 const OUT = path.resolve(opt('--out', 'films/chon-style.html'));
 const SITE = 'https://lemomo-ai.github.io/lemo-opuscar';
+const FILMS = 'https://lemomo-ai.github.io/lemo-opuscar-films'; // demo films moved here (old SITE/films/ is 404, 14/11/2026)
 if (!existsSync(path.join(LIB, 'styles'))) { console.error(`no styles in ${LIB}: run setup.sh first, or pass --lib`); process.exit(2); }
 
 const vi = JSON.parse(readFileSync(path.join(SKILL, 'references/styles-vi.json'), 'utf8'));
@@ -33,7 +34,7 @@ for (const p of pick) if (!bySlug[p.slug]) { console.error(`--pick: no style "${
 const missing = styles.filter(s => !vi.styles[s.slug]).map(s => s.slug);
 if (missing.length) console.log(`no Vietnamese entry yet (shown in English): ${missing.join(', ')}`);
 
-const data = { site: SITE, topic: opt('--topic', ''), size: opt('--size', ''), pick, styles,
+const data = { site: SITE, films: FILMS, topic: opt('--topic', ''), size: opt('--size', ''), pick, styles,
   cats: [...new Set([...Object.values(vi.categories), ...styles.map(s => s.cat)])].filter(c => styles.some(s => s.cat === c)) };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 
@@ -132,7 +133,7 @@ document.addEventListener('click', e => { const c = e.target.closest('.card'); i
 function open(s) {
   cur = s; $('dName').textContent = s.vi; $('dEn').textContent = s.en + ' · phim mẫu "' + s.film + '"';
   $('dLine').textContent = s.line; $('dTags').innerHTML = tags(s) + '<span class="tag">hợp với: ' + esc(s.uses) + '</span>';
-  $('dCode').textContent = msg(s); const v = $('vid'); v.poster = img(s); v.src = D.site + '/films/' + s.slug + '.mp4';
+  $('dCode').textContent = msg(s); const v = $('vid'); v.poster = img(s); v.src = D.films + '/' + s.slug + '.mp4';
   $('dlg').showModal(); v.play().catch(() => {});
 }
 const msg = s => 'Chọn style: ' + s.slug + ' (' + s.vi + ')';

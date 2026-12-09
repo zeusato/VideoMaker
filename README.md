@@ -1,4 +1,4 @@
-# VideoMaker: skill `video-ai` cho Claude Code
+# VideoMaker: skill `video-ai` cho Claude Code và Codex
 
 Sản xuất video ngắn **hoàn toàn bằng code**, có giọng đọc tiếng Việt, phụ đề, nhạc và tiếng động: đưa một yêu cầu, nhận về file MP4 thành phẩm.
 
@@ -7,13 +7,19 @@ Sản xuất video ngắn **hoàn toàn bằng code**, có giọng đọc tiến
 Skill là lớp quy trình đặt trên thư viện style [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar). Repo này **không** chứa lemo-opuscar; skill hướng dẫn agent clone thư viện về và dùng nó. Phần skill thêm vào:
 
 - tiếng Việt: chuẩn hoá số và mã cổ phiếu, font, phụ đề;
-- giọng ElevenLabs: tạo trên web hoặc qua API, căn thời gian từng từ, đặt câu lên lưới nhạc;
+- giọng từ bản thu ElevenLabs hoặc luồng OmniVoice/VoiceStudio/Kaggle đã được cho phép; giữ bản thu liên tục, hình/nhạc/phụ đề bám giọng;
 - chạy trên Windows;
 - review, và các luật rút ra từ những lần làm thật.
 
-> Trạng thái **v0.1**: đã làm trọn một phim. Đọc [ROADMAP.md](ROADMAP.md) trước khi dùng thật.
+> Hướng dẫn đã đối chiếu Video-Studio ngày 09/11/2026. Đọc [ROADMAP.md](ROADMAP.md) để phân biệt tooling hiện hành với template/ví dụ lịch sử. Kaggle: [quy trình và giới hạn](references/kaggle-voice.md); luật dự án: [Video-Studio](references/video-studio.md).
 
 ## Cài
+
+Máy hiện tại giữ một bản gốc tại `D:/Dev/Video AI/video-ai-skill`. Claude dùng junction `~/.claude/skills/video-ai`; Codex dùng junction `~/.agents/skills/video-ai` tới cùng bản gốc để không lệch hướng dẫn. Codex đọc toàn bộ thư mục skill, reference được mở khi cần; không cần chép engine thành skill thứ hai.
+
+Máy mới có thể clone vào một nơi cố định rồi nối vào thư mục skill của từng host. Codex hỗ trợ thư mục skill qua symlink trong `~/.agents/skills` hoặc `.agents/skills` của repo; nếu chưa thấy cập nhật thì khởi động lại Codex. [Tài liệu OpenAI](https://learn.chatgpt.com/docs/build-skills).
+
+Lệnh lịch sử dành cho Claude:
 
 ```sh
 git clone https://github.com/zeusato/VideoMaker.git ~/.claude/skills/video-ai
@@ -46,7 +52,7 @@ Agent đi theo [SKILL.md](SKILL.md):
 6. Dựng hình.
 7. Làm âm thanh.
 8. Build.
-9. Review và một vòng sửa.
+9. Review theo giọng thật, sửa hết lỗi trước render cuối.
 10. Giao file.
 
 ## Cấu trúc
@@ -65,7 +71,7 @@ ROADMAP.md              việc cần làm trước khi dùng thật
 
 "Lãi kép": hai người cùng góp 2 triệu/tháng, một người bắt đầu sớm hơn 10 năm. Mỗi miếng là 20 triệu: gỗ sồi là tiền tự góp, xu đồng là tiền lãi. Năm 37 tuổi 9 tháng, đồng vượt gỗ. Đến 55 tuổi: 4,52 tỷ so với 1,52 tỷ. Số liệu là ví dụ minh hoạ tính theo công thức ([FACTS.md](examples/lai-kep/FACTS.md)), không phải khuyến nghị đầu tư.
 
-Dựng lại (cần `audio/full.mp3` thu từ `narration.txt`):
+Dựng lại **ví dụ lịch sử ngoài khuôn Video-Studio** (cần `audio/full.mp3` thu từ `narration.txt`); không dùng mẫu 43 giây/lưới câu này cho tập kênh mới:
 
 ```sh
 cd <workspace>/films && cp -r ~/.claude/skills/video-ai/examples/lai-kep . && sh lai-kep/build.sh

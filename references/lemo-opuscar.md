@@ -6,7 +6,7 @@ lemo-opuscar (github.com/lemomo-ai/lemo-opuscar, MIT; phim demo CC BY 4.0) là *
 
 | Lúc | Đọc |
 |---|---|
-| Trước mọi thứ | `$LIB/AGENTS.md`, `$LIB/DIRECTOR.md`, `$LIB/TECHNIQUE.md` |
+| Sau khi đọc luật repo/nhận diện/series | `$LIB/AGENTS.md`, `$LIB/DIRECTOR.md`, `$LIB/TECHNIQUE.md` |
 | Chọn style | `references/styles.md` (trang chọn style cho người dùng), rồi `$LIB/styles/<slug>/STYLE.md` |
 | Sau khi đã có TREATMENT.md | `$LIB/styles/<slug>/DEMO.md` và `demo/` (chỉ để học kỹ thuật) |
 | Tra lệnh | `$LIB/core/README.md` |
@@ -41,11 +41,11 @@ Gọi thẳng vào `$LIB` thay vì cài plugin `lemo-opuscar`, vì hai skill cù
 
 ## Xuất video gọn và nét
 
-Cùng khổ 1080×1920, 24 fps: ct03 dài 89 giây chỉ nặng 15,8 MB (1,2 Mbps hình), trong khi ct04 dài 78 giây nặng 49 MB. Ba yếu tố quyết định, xếp theo mức ảnh hưởng:
+Số đo lịch sử trước khi sửa khuôn ct04 (không dùng ct03 làm mẫu nhận diện): cùng khổ 1080×1920, 24 fps, ct03 dài 89 giây chỉ nặng 15,8 MB (1,2 Mbps hình), trong khi ct04 dài 78 giây nặng 49 MB. Ba yếu tố quyết định, xếp theo mức ảnh hưởng:
 
 1. **Không thêm grain ở bước mux** (`mux.sh … 24 0`). Grain `noise=…:allf=t` đổi mọi khung hình, nên bộ mã hoá không tận dụng được các khung lặp. Style in (riso, halftone) đã có hạt sẵn trong bản in, đúng như STYLE §7 viết: "No grain added at mux".
 2. **Khung lặp thật sự.** Nhân vật chuyển động theo nhịp 12 fps (on twos). Lệch bản in cố định trong mỗi shot, không rung theo khung. Hạt mực chỉ đổi theo bước 12 fps. ct03 có 52% số khung nặng dưới 2 KB.
-3. **Chỉ mã hoá có tổn hao một lần.** Chụp PNG (không dùng JPEG 4:2:0 vì làm nhoè chấm halftone), đưa vào bản trung gian không tổn hao `libx264 -crf 0 -pix_fmt yuv444p` (hoặc `-qp 0`), rồi mã hoá bản giao một lần với `-preset slow -crf 19..20 -tune grain -pix_fmt yuv420p`. Mẫu chạy được: `films/Co the ban/Code/ct03/tools/render.mjs` và `build.ps1`.
+3. **Chỉ mã hoá có tổn hao một lần.** Chụp PNG (không dùng JPEG 4:2:0 vì làm nhoè chấm halftone), đưa vào bản trung gian không tổn hao `libx264 -crf 0 -pix_fmt yuv444p` (hoặc `-qp 0`), rồi mã hoá bản giao một lần với `-preset slow -crf 19..20 -tune grain -pix_fmt yuv420p`. Mẫu tooling đã sửa: `films/Co the ban/Code/ct04/tools/render.mjs`, `render-final.mjs`, `build.ps1` (bản 07/11/2026); đối chiếu thêm công cụ series mới. Âm thanh AAC 256k và true peak đo trên MP4, theo AGENTS.
 
 Mảng màu lớn phủ halftone (ct04 phủ tint gần kín khung) làm file nặng gấp ba và hình kém rõ. Xem thêm luật bố cục của style.
 

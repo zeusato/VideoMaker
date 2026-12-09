@@ -1,37 +1,19 @@
-# ROADMAP: việc cần làm trước khi dùng thật
+# Trạng thái công cụ video-ai
 
-Trạng thái: **v0.1**, đã chạy trọn một phim ("Lãi kép", Data Physicalization, 43 giây) trên Windows + GTX 1650.
+Đối chiếu mã và tài liệu dự án ngày 09/11/2026. Tách công cụ có trong skill với tooling riêng Video-Studio; cập nhật hướng dẫn không có nghĩa đã chạy lại render/TTS.
 
-## Phải làm
+## Đã có và đã dùng trong dự án
 
-- [ ] **Tốc độ render.**
-  - Đo chế độ `?q=draft` và `TEXTS` không dựng 3D (đã có code, chưa đo).
-  - Thử 1–2 worker thay vì 3, và preview ở `--size 960x540`.
-  - Viết script render lại riêng một đoạn rồi ghép vào, cho các lần sửa nhỏ.
-  - Mục tiêu: một vòng review dưới 5 phút cho 40 giây phim.
-- [ ] **Nghe kiểm âm thanh** của `examples/lai-kep` với loa thật. Agent không tự nghe được: cần người dùng chấm nhạc, foley, mức giọng, rồi rút thành luật mix.
-- [ ] **Gói ElevenLabs:** quyết định Free (tạo tiếng trên web, phải làm tay mỗi video) hay Starter (API tự động hoàn toàn). Nếu Starter thì chạy thử `provider: "elevenlabs-api"` trong `voice.mjs`; nhánh này đã viết nhưng **chưa chạy thật**.
-- [ ] **Phim thứ hai bằng một style khác** (2D, nhiều cảnh, ví dụ Data Storytelling hoặc Broadcast News Package) để kiểm các phần chưa đụng tới: kit dùng chung, chia việc cho worker, chuyển cảnh bằng chất liệu của style.
-- [ ] **Khổ dọc 9:16** cho short/reel: brief, `SIZE` trong `timeline.js`, `build.sh` và vùng an toàn đã viết (`references/formats.md`), nhưng **chưa dựng phim dọc nào**. Cần một phim dọc để kiểm số liệu vùng an toàn và cỡ phụ đề trên điện thoại thật.
+- Engine lemo-opuscar, render(t), Windows setup, chọn style, font, normalize, lời/cue, xuất phụ đề; ví dụ lịch sử Lãi kép 43 giây.
+- Video-Studio đã có phim dọc, nhiều cảnh, khuôn series, render PNG/lossless, review ảnh dày/TEXTS, AAC256 và kiểm MP4. Không còn đúng khi nói “chưa dựng phim dọc nào”.
+- Luồng OmniVoice/VoiceStudio/Kaggle từng câu, lexicon/pace, guard khóa/hàng đợi ở bộ Bí mật đồ quen. Runner riêng dq05 có receipt/hash; đọc giới hạn thực trong references/kaggle-voice.md.
 
-## Nên làm
+## Giới hạn còn lại
 
-- [ ] Trang chọn style: người dùng thật thử chọn một lần; thêm lọc "hợp khổ dọc" khi đã biết style nào dựng dọc tốt.
-- [ ] `setup.sh` trên máy sạch hoàn toàn (chưa có Node, Python, ffmpeg): kiểm lại thông báo và lệnh `winget`.
+- `scripts/voice.mjs` vẫn đặt câu theo VO: Video-Studio sinh VO theo offsets thật bằng tooling từng tập; không dùng VO mẫu theo phách.
+- `templates/build.sh`, `templates/timeline.js`, `examples/lai-kep` là mẫu lịch sử, chưa chuyển thành preset sản xuất mới. Dùng build tập chuẩn thay vì mặc định chúng đã được nâng cấp.
+- Runner chung chưa đủ kiểm receipt/hash trước join; runner dq05 là công cụ local riêng, chưa phải runner tổng quát được phân phối. Không hứa máy mới có `work/dq05-voice`.
+- OmniVoice không tự có forced alignment từng từ; provenance phải ghi nội suy khi áp dụng. ASR không chứng minh đã nghe kiểm.
+- API ElevenLabs trả phí, setup trên máy sạch, style chưa dùng và hiệu năng máy khác phải kiểm đúng môi trường; không suy từ thử nghiệm cũ.
 
-- [ ] `mix.py` dùng chung: tách phần chung (bus, duck, suck-out, master, đo mức) ra khỏi phần riêng của từng style (foley, nhạc).
-- [ ] Chuẩn hoá thêm: dấu `+`/`−` trước số, đơn vị viết tắt, số La Mã. Kiểm thẻ cảm xúc của Eleven v3 với tiếng Việt.
-- [ ] Kiểm tra lời đọc bằng speech-to-text (`asr_check.py` của lemo-opuscar, faster-whisper tiếng Việt) như lưới an toàn thứ hai.
-- [ ] Vòng sửa của GPT-6 Astra (worker): còn thiếu bản v2 để kết luận có giao code cho Astra được không.
-- [ ] Render final trên máy có GPU mạnh hơn, hoặc trên cloud.
-- [ ] Đăng tải: xuất preset cho YouTube, TikTok, Facebook (bitrate, khổ, `.srt`).
-
-## Đã kiểm chứng
-
-- Hợp đồng `render(t)` tất định, render từng cảnh, ghép phim, ghép tiếng.
-- Chuẩn hoá số tiếng Việt, mã cổ phiếu, ngày tháng, phần trăm.
-- ElevenLabs: tạo tiếng trên web, căn thời gian bằng forced alignment API (gói Free), cắt từng câu, đặt lên lưới nhạc, báo chồng câu. `scripts/voice.mjs` cho ra đúng các cue của bản sản xuất (lệch 0,000 s).
-- lemo-opuscar trên Windows với các vá trong `references/setup.md`.
-- `scripts/setup.sh` (kiểm tra, sparse clone, `deps` với shim `.venv` trên Windows) chạy trọn trên một workspace mới.
-- `scripts/styles.mjs`: trang chọn style dựng từ 66 `style.json`, ảnh và phim mẫu phát được từ gallery của thư viện.
-- Review: contact sheet, scene-score, readcheck, ebur128, blackdetect.
+Khi phát triển tiếp, ưu tiên hợp nhất runner có guard/receipt và template giọng liên tục. Không đổi core/styles vendor hoặc dùng việc này làm lý do tạo giọng/render ngoài yêu cầu.

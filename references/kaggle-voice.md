@@ -29,19 +29,24 @@ Runner thiếu bước bắt buộc dưới đây thì bổ sung trong công c�
 
 1. Xác nhận đúng tập và phạm vi đã cho phép. Không hỏi lại phê duyệt đã có, không suy sang giọng/người/đích upload khác.
 2. Lấy **khóa OS chung** trước export/package/upload, giữ qua kiểm lần hai, push, chờ, tải/xác minh/nhập kết quả. JSON/PID cũ không chứng minh đang khóa; không xóa lock để vượt hàng đợi. Nhiều checkout dùng cùng tài khoản trên máy phải phối hợp cùng khóa thực: mặc định guard khóa theo repo, không bảo vệ checkout khác.
-3. `kernels list --mine` đủ mọi trang, `kernels status` từng ref, gồm private. RUNNING/QUEUED/STARTING/PENDING/INITIALIZING/CANCEL_REQUESTED đều chưa rảnh. Query lỗi/trạng thái lạ/phân trang thiếu thì dừng, không coi idle.
+3. `kernels list --mine` đủ mọi trang, kiểm trạng thái cả notebook private. Với `cached_guard.py` của Giải phẫu máy móc, chỉ hỏi lại ref mới, đổi `lastRunTime` hoặc còn hoạt động. RUNNING/QUEUED/STARTING/PENDING/INITIALIZING/CANCEL_REQUESTED đều chưa rảnh. Query lỗi/trạng thái lạ/phân trang thiếu thì dừng, không coi idle.
 4. CLI chỉ thấy phiên mới nhất từng notebook. Khi có trình duyệt đăng nhập, xem **View Active Events** cho phiên cũ/interactive. Ghi thời điểm, số sự kiện đang hoạt động và ref thấy được vào báo cáo riêng tập. Không truy cập được thì ghi chưa kiểm/số chưa biết, không ghi 0. Không Run All/mở phiên tương tác chỉ để xem hàng đợi.
 5. Có job chạy/chờ thì đợi có giới hạn; không push thay thế, không tự hủy job người/agent khác. Hết thời gian theo dõi không có nghĩa remote dừng. Khóa máy này không điều phối máy khác.
 6. **Kiểm lại ngay trước push**, vẫn giữ khóa; đối chiếu Active Events lại khi có truy cập. Không push tay bỏ guard.
 
-Guard hiện chờ tối đa 45 phút mặc định, poll 20 giây. `--wait` của runner chung là thời gian **sau push**, không đổi timeout preflight. Theo dõi job mà vẫn báo tiến độ, không khóa hội thoại bằng một lệnh chờ dài.
+Guard cũ mặc định chờ tối đa 45 phút. Khi chạy, đặt nhịp canh 30 giây, dùng một hàng đợi tuần tự. Nếu gặp 429, nghỉ vài phút trước khi thử lại và tránh quét lại toàn bộ notebook. Nếu batch của chính mình QUEUED quá 5 phút, xác minh đúng notebook và phiên trước khi huỷ bằng trình duyệt, chờ lượt cũ kết thúc rồi gửi lại một lần. Nếu lần hai vẫn kẹt quá 5 phút, kết thúc đúng lượt đó, xác nhận đã dừng rồi chuyển sang luồng tương tác bên dưới. `--wait` của runner chung là thời gian **sau push**, không đổi timeout preflight. Theo dõi job mà vẫn báo tiến độ, không khóa hội thoại bằng một lệnh chờ dài.
 
 ## Cách ly từng tập và phiên
 
 - Dataset `<user>/latcat-<ep>-voice-job`, notebook `<user>/latcat-<ep>-voice`; không tái dùng đích chung `latcat-voice-job`/`latcat-omnivoice-voice` cho tập mới.
-- Package/notebook/output riêng: `kaggle-job-<ep>`, `kaggle-run-<ep>`, `kaggle-out-<ep>/<run_id>` hoặc tương đương. Một lượt một tập, không gộp `ct11 ct12` như cũ.
+- Package/notebook/output riêng: `kaggle-job-<ep>`, `kaggle-run-<ep>`, `kaggle-out-<ep>/<run_id>` hoặc tương đương. Mỗi tập độc lập dùng tài nguyên riêng. Ngoại lệ cho ba Short cùng một Long và cùng giọng được mô tả dưới đây.
 - Mỗi lượt run_id mới; lưu mã tập, tag, dataset/notebook/version khi có, hash job JSON chính xác, narration/ref và đầu vào khác. Dataset READY trước push; timeout/query lỗi thì dừng.
 - Notebook xác nhận mã tập/lượt, ref hash; tạo `run-receipt.json` kèm hash job và từng WAV/JSON. Không nhận takes.zip chỉ vì tên giống/mới tải.
+
+## Ba Short vệ tinh của cùng một Long
+
+- Đánh dấu câu lấy nguyên văn bằng `[LONG:lXX]` và lưu `reuse_from` gồm episode và line. Chọn câu hiểu được khi đứng riêng. Đối chiếu nguyên văn và SHA-256 bản thu Long trước khi ghép, tra nguồn theo thứ tự `audio/el`, `take-override.json`, `audio/takes/`.
+- Gom các câu `[RIÊNG]` của ba Short vào đúng một lượt `<ep>-shorts`. Giữ job, hash và biên lai riêng cho từng Short trong cùng dataset/notebook. Kiểm rồi tách take theo job vào `Code/<ep>-sK/audio/takes/` trước khi join.
 
 ## Phiên tương tác và tải tự động theo version
 

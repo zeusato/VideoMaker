@@ -1,155 +1,92 @@
 ---
 name: video-ai
-description: Sản xuất video ngắn (30–90 giây) hoàn toàn bằng code, giọng đọc tiếng Việt, phụ đề, nhạc và tiếng động — từ một yêu cầu tới file MP4 thành phẩm. Dùng khi người dùng muốn làm video, clip, short, reel, video giải thích, video dữ liệu hoặc tài chính, "dựng video bằng code", "làm video từ kịch bản", hoặc tiếp tục một dự án trong thư mục films/. Engine là thư viện style lemo-opuscar (render(t) + Chrome headless + ffmpeg); giọng ElevenLabs, căn thời gian bằng forced alignment.
+description: Sản xuất và sửa video bằng code với lemo-opuscar, lời Việt, giọng, phụ đề, nhạc và foley, từ kịch bản đến MP4. Dùng khi dựng hoặc sửa Long/Short, làm bìa, chuẩn bị phát hành hay audit kênh Lát cắt khoa học. Hỗ trợ bản thu ElevenLabs và luồng OmniVoice/VoiceStudio/Kaggle đã được cho phép; đọc luật dự án trước khi chọn giọng hoặc dựng.
 ---
 
 # Video AI — từ yêu cầu tới video thành phẩm
 
 **Lát cắt khoa học · Khi giao metadata hoặc phụ đề:** chuẩn bị gói Việt–Anh cho từng Long và từng Short theo [quy tắc phát hành song ngữ](references/phat-hanh-song-ngu.md).
 
-Bộ skill này là lớp quy trình đặt trên thư viện **lemo-opuscar** (github.com/lemomo-ai/lemo-opuscar). lemo-opuscar giữ phần nghề: 66 style, hướng dẫn đạo diễn, kỹ thuật dựng, công cụ render, sampler nhạc cụ, mux. Skill này thêm những gì thư viện không có: **tiếng Việt**, **giọng ElevenLabs và căn thời gian**, **chạy trên Windows**, và **các luật rút ra từ những lần làm thật**.
+Skill là lớp quy trình trên **lemo-opuscar**: tiếng Việt, giọng và timing, Windows, kiểm trước render và bài học sản xuất. Engine giữ phần đạo diễn, style, render và âm thanh. Trạng thái công cụ nằm trong [ROADMAP.md](ROADMAP.md); không coi ví dụ cũ là khuôn sản xuất hiện hành.
 
-> Trước khi làm video thật, đọc `ROADMAP.md`: vài phần chưa được kiểm chứng.
+## Chọn phần việc
 
-## Nguyên tắc (không thương lượng)
+- Làm poster, ảnh bìa hoặc thumbnail theo [hướng dẫn hình bìa](references/posters-and-thumbnails.md). Riêng Codex dùng thêm skill `imagegen` cho ảnh raster.
+- Audit kênh, khảo sát xu hướng, tối ưu tiêu đề, lịch đăng hoặc lên khung mùa theo [hướng dẫn nghiên cứu và phát hành](references/publishing-and-discovery.md). Với yêu cầu chỉ liên quan đến phát hành, đi thẳng vào phần đó.
+- Khi dùng model bên ngoài để phản biện, đọc `docs/api-claude-gpt.md` trong workspace trước khi gửi nội dung theo phạm vi được phép.
 
-1. **Phim được chấm theo thứ tự: âm thanh → nhịp → máy quay → đạo diễn.** Khung hình đẹp chỉ là điểm xuất phát (lemo-opuscar `DIRECTOR.md`).
-2. **Một timeline là nguồn sự thật.** Tiếng đặt lên lưới nhạc, hình chạy theo tiếng. Code hình không bao giờ chứa số giây tuyệt đối: mọi mốc suy ra từ cue hoặc từ lưới.
-3. **Treatment trước, demo sau.** Viết `TREATMENT.md` xong mới được mở `DEMO.md` hay code demo của style.
-4. **Số liệu phải có nguồn hoặc công thức** trong `FACTS.md`. Ví dụ minh hoạ phải nói rõ là minh hoạ trên màn hình.
-5. **Một vòng sửa** sau review, rồi giao. Ghi chú của người dùng sau khi giao là vòng mới.
+## Đọc đúng bối cảnh trước
 
-## Chuẩn bị máy (tự động, mỗi lần nhận yêu cầu)
+- Đọc `AGENTS.md` của workspace. Với kênh **Lát cắt khoa học**, theo thứ tự mục 0: nhận diện → kế hoạch series (cả cập nhật sau cùng) → engine và toàn bộ STYLE.md → reference của skill → tập chuẩn. [references/video-studio.md](references/video-studio.md) chỉ đường; luật trong repo là nguồn hiện hành.
+- Yêu cầu người dùng và luật dự án ưu tiên hơn ví dụ/template trong skill. Không đổi giọng, style, nhận diện hoặc thời lượng vì mặc định của mẫu.
+- `SKILL` là thư mục chứa file này; `LIB` là `<workspace>/vendor/lemo-opuscar`. Phim nằm ngoài `LIB`. Không sửa `core/` hay `styles/` của engine.
+- Claude và Codex có thể dùng chung một thư mục skill. Có tên trong danh sách chỉ có nghĩa là được phát hiện; nội dung/reference phải được đọc khi dùng, không tự coi mọi tài liệu đã nạp.
 
-Chi tiết: `references/setup.md`. Chạy từ workspace (thư mục Claude Code đang mở):
+## Nguyên tắc
 
-1. `sh "$SKILL/scripts/setup.sh"`: kiểm tra Git, Node 20+, Python 3.11+ và ffmpeg 7+; tải hoặc cập nhật lemo-opuscar vào `vendor/lemo-opuscar`; tạo `films/`. Dòng cuối in `LIB=` và `SKILL=`.
-   - Thiếu công cụ hệ thống thì lệnh in ra lệnh `winget` tương ứng. **Hỏi người dùng trong lượt hỏi brief**, cài khi họ đồng ý, rồi chạy lại trong shell mới.
-2. `sh "$SKILL/scripts/setup.sh" deps`: chạy **nền** ngay, trong lúc hỏi brief. Lệnh cài npm, Chrome headless shell và Python `.venv` (khoảng 350 MB, vài phút), kèm vá cho Windows.
-3. Sau khi chọn style: `setup.sh assets hdri` nếu style là 3D, và `setup.sh assets <gói nhạc cụ>` theo những gì `STYLE.md` và cue map cần.
+1. Chất lượng phim xét âm thanh → nhịp → máy quay → đạo diễn, theo `DIRECTOR.md`.
+2. **Giọng thật là nguồn timing.** Giữ nhịp bản thu liên tục; hình, phụ đề, nhạc bám giọng. Không đẩy đầu câu lên lưới nhạc, thêm nghỉ theo phụ đề hoặc kéo tốc độ WAV đã giao. Lưới nhạc dùng thiết kế tiếng/chuyển động quanh cue.
+3. Treatment trước demo. Demo chỉ để học kỹ thuật, không chép câu chuyện, shot hoặc timeline.
+4. Số liệu có nguồn/công thức trong `FACTS.md`; hình/ví dụ minh họa ghi đúng bản chất.
+5. Gom lỗi và sửa trước render cuối. Nếu kiểm lại vẫn lỗi thì tiếp tục sửa; không giao lỗi vì đã đủ một vòng review.
 
-Biến dùng trong mọi lệnh:
+## 1. Chuẩn bị và brief
 
-- `LIB`: thư mục lemo-opuscar (mặc định `<workspace>/vendor/lemo-opuscar`).
-- `SKILL`: thư mục skill này.
-- Dự án phim: `<workspace>/films/<tên>/`, nằm **ngoài** `LIB`.
-- Key ElevenLabs: `<workspace>/.env`. Không đọc, không in nội dung.
+Đọc [references/setup.md](references/setup.md). Workspace đã chạy được thì kiểm phần thiếu, không tự cập nhật vendor/cài lại toàn bộ mỗi tập. Workspace mới dùng `scripts/setup.sh`, `deps`, `assets` theo nhu cầu. Setup có thể reset clone do nó quản lý: không chạy lên vendor cần giữ nguyên. Cài công cụ hệ thống trong phạm vi đã được cho phép.
 
-## Quy trình
+Đọc `$LIB/AGENTS.md`, `$LIB/DIRECTOR.md`, `$LIB/TECHNIQUE.md` và [references/lemo-opuscar.md](references/lemo-opuscar.md). Gom thông tin còn thiếu trong một lượt brief: chủ đề/thông điệp, nơi đăng/khổ, nội dung/nguồn, thời lượng, style, giọng được phép, GPU khi cần 3D, duyệt storyboard. Không hỏi lại điều đã có trong series/phiên làm việc.
 
-### 0. Đọc thư viện
+- Khổ và vùng an toàn: [references/formats.md](references/formats.md); ghi `SIZE`, `FPS` vào timeline.
+- Style đã chốt thì giữ nguyên. Series mới hoặc đoạn thử của kênh chưa chốt style thì mở trang có 3–4 phương án kèm lý do và chờ Đại ca chọn. Công cụ và tiêu chí nằm ở [references/styles.md](references/styles.md), dùng `scripts/styles.mjs` gợi ý theo ẩn dụ; đọc **toàn bộ** `styles/<slug>/STYLE.md`, gồm Pitfalls.
+- Độ dài theo nội dung/brief. Riêng Video-Studio: Short dọc 1–3 phút cả đuôi, phim dài 16:9 từ 8 phút. Ước lượng theo tốc độ từng vai trước khi xin duyệt. Short dẫn về Long thường gọn trong 60–90 giây.
+- Key trong biến môi trường/`.env`; không in giá trị, không commit. Không chạy API tạo tiếng chỉ để kiểm skill.
 
-Đọc `$LIB/AGENTS.md`, `$LIB/DIRECTOR.md`, `$LIB/TECHNIQUE.md` và `references/lemo-opuscar.md` (cách dùng thư viện trong skill này, những gì đã chạy được).
+## 2. Treatment và kịch bản
 
-### 1. Brief: một lượt hỏi duy nhất
+Viết `TREATMENT.md` theo DIRECTOR: ba cấu trúc và lý do chọn, logline, benchmark, shot list với lý do máy quay, beat sheet, cue map, nhạc/foley, thiết kế chữ. Kiểm số liệu vào `FACTS.md` trước thu giọng. Dùng kit/công cụ của tập chuẩn do series xác định.
 
-Hỏi gộp trong **một** tin nhắn, rồi không hỏi thêm (DIRECTOR §1). Chỉ hỏi những gì yêu cầu chưa trả lời:
+`script.json` giữ id câu ổn định; cue `{ten_cue}` đứng trước chữ có nghĩa. Tập có `script.spec.txt` thì sửa nguồn đó và sinh lại file phụ thuộc bằng công cụ của tập.
 
-- Chủ đề, thông điệp chính, đối tượng xem.
-- **Nơi đăng và khổ hình.** Hỏi video đăng ở đâu, rồi đề xuất khổ: YouTube/web là 16:9 `1920x1080`; TikTok/Shorts/Reels là 9:16 `1080x1920`; feed Facebook/Instagram là 4:5 `1080x1350`; vuông là `1080x1080`; màn hình sự kiện thì hỏi số pixel. Nhiều nơi đăng thì hỏi: một khổ chính hay nhiều phiên bản (mỗi phiên bản thêm một lần dựng bố cục và một lần render). Chi tiết: `references/formats.md`.
-- Độ dài. Mặc định 30–60 giây; nói trước rằng style có chữ cần giữ đủ lâu nên thường dài hơn ước lượng 20–40%.
-- Số liệu thật và nguồn, hoặc đồng ý dùng ví dụ minh hoạ.
-- **Style:** gửi kèm trang chọn style có 2–3 gợi ý (bước 2). Người dùng chọn trên trang, hoặc để mình chọn.
-- Máy có GPU rời không (style 3D cần GPU), nếu chưa rõ.
-- Giọng: voice ID ElevenLabs, và **gói của tài khoản** (Free hay trả phí). Câu này quyết định cách làm giọng (bước 5).
-- Có muốn duyệt storyboard trước không (mặc định: không).
-- Công cụ hệ thống còn thiếu (nếu `setup.sh` báo): xin phép cài.
+- Với kịch bản của kênh, viết một dòng mạch lập luận rồi soát riêng chứng cứ, trình tự hiểu biết và động cơ ở mỗi bước ngoặt. Cuối kịch bản ghi bảng **Soát logic** gồm câu, lỗ hổng và cách sửa. Khi viết Long, đánh dấu 1–3 lát cắt có thể kể độc lập làm Short.
+- Viết lời dẫn liền theo cảnh trước khi tách câu thu. Đọc liền bằng tiếng Việt khi ẩn hình. Ở chỗ chuyển cảnh, kiểm xem người nghe vừa biết thêm điều gì và vì sao họ muốn theo chuyện sang cảnh sau. Kiểm xem từ ngữ có gợi đúng việc đang xảy ra khi nghe bằng tiếng Việt. Gọt câu báo trước và lời rào đón thừa. Làm lượt [soát văn trước khi khóa lời](references/vietnamese.md#viết-lời) rồi đối chiếu FACTS trước khi tạo tiếng.
+- **Lời gửi model không còn chữ số.** Viết số thành chữ hoặc dùng `lexicon.json` từng tập, ví dụ `502` → `năm linh hai`; phụ đề có thể giữ chữ số. Không chỉ tin chuẩn hóa chung. Xem [references/vietnamese.md](references/vietnamese.md).
+- `scripts/narration.mjs` xuất lời; OmniVoice dùng cả `narration.txt` và `narration-tagged.txt`. Tag điều khiển không được lọt vào lời model đọc.
+- Hài/tương tác tùy nội dung, theo giới hạn dự án; không tạo định mức gag hay khoảng chờ giả định người xem đã làm thử.
 
-Ghi khổ đã chốt vào `SIZE` (và `FPS`) trong `timeline.js`. Từ đó mọi lệnh render đều theo khổ này.
+## 3. Giọng và timing
 
-### 2. Chọn style
+Đọc [references/voice.md](references/voice.md), chọn đúng nhánh:
 
-Chọn theo **ẩn dụ của chủ đề**, không theo thói quen. Ví dụ: tiền tích luỹ là vật đếm được nên hợp **Data Physicalization**. Lọc thêm theo GPU, tư liệu thật và khổ hình (`references/styles.md`).
-
-Người dùng không thể chọn từ một danh sách 66 cái tên. Vì vậy, trước khi gửi lượt hỏi brief, dựng **trang chọn style** có danh sách gợi ý ở trên cùng, rồi mở cho người dùng xem (browser pane, hoặc đưa đường dẫn file):
-
-```sh
-node "$SKILL/scripts/styles.mjs" --lib "$LIB" --out films/chon-style.html --topic "<chủ đề>" --size "<khổ>" \
-  --pick "<slug>=<lý do gắn với chủ đề>|<slug>=<lý do>|<slug>=<lý do>"
-```
-
-Trang có ảnh khung và phim mẫu của cả 66 style, mô tả tiếng Việt, nhãn 2D/3D và "cần tư liệu thật", bộ lọc, và nút chép `Chọn style: <slug>` để dán vào chat. Người dùng đã nêu tên style thì bỏ qua bước này.
-
-Khi đã chọn: đọc kỹ `$LIB/styles/<slug>/STYLE.md`, vì đó là luật cố định của style và phải giữ nguyên toàn bộ. Sau đó tải tài nguyên style cần (`setup.sh assets …`).
-
-### 3. Treatment
-
-Tạo `films/<tên>/` từ `templates/`. Viết `TREATMENT.md` theo DIRECTOR §4: ba phương án cấu trúc và lý do chọn, logline, benchmark, shot list (khung, góc, chuyển động máy, **lý do**), beat sheet, cue map (tempo, ô nhịp), bảng âm thanh, thiết kế chữ.
-
-Tính số liệu bằng script và ghi `FACTS.md` trước khi viết lời. Tìm trong số liệu "khoảnh khắc đắt": điểm giao cắt, sự trùng khớp, tỉ lệ bất ngờ. Đó là cú xoay chuyển của phim.
-
-### 4. Kịch bản có cue
-
-`script.json` (xem `templates/script.json`): mỗi dòng là một câu đọc, chứa cue `{ten_cue}` đặt **ngay trước chữ** mà hình phải phản ứng.
-
-- Viết ở **dạng lời nói**: câu ngắn, không ký hiệu như "(+0,97%)". Số viết bằng chữ số; `scripts/normalize.mjs` đổi thành chữ đọc. Phụ đề vẫn hiện chữ số.
-- Xuất `narration.txt` (văn bản đã chuẩn hoá, mỗi câu cách một dòng trống) bằng `node $SKILL/scripts/narration.mjs films/<tên>`.
-
-Chi tiết tiếng Việt: `references/vietnamese.md`.
-
-### 5. Giọng
-
-Đọc `references/voice.md`. Tóm tắt:
-
-- **ElevenLabs gói trả phí:** gọi API `with-timestamps`, tự động hoàn toàn.
-- **ElevenLabs gói Free:** giọng trong Voice Library **không gọi được qua API** (lỗi 402). Gửi người dùng `voice-brief.md` cùng `narration.txt`; họ tạo trên web và lưu `audio/full.mp3`. API forced alignment thì gói Free dùng được, nhưng phải bật quyền `forced_alignment` cho key.
-- Sau đó `node $SKILL/scripts/voice.mjs films/<tên>`: căn từng từ, cắt từng câu, đặt mỗi câu lên lưới nhạc (`VO` trong `timeline.js`), xuất `out/cues.json`. Lệnh **báo lỗi nếu hai câu chồng nhau**; khi đó dời câu sau đi một phách.
-- Trong lúc chờ giọng: `voice.mjs --estimate` ước lượng độ dài để dựng hình trước.
-- **Không có ElevenLabs (hết credit, gói Free):** OmniVoice nhân bản giọng, chạy trên GPU NVIDIA ở máy hoặc trên GPU Kaggle miễn phí. Đọc từng câu với `duration` cố định, giọng mẫu phải có lời khớp từng chữ. Xem `references/voice.md`, mục OmniVoice. Chỉ dùng khi luật giọng của dự án cho phép nhân bản giọng.
+| Nguồn | Cách làm |
+|---|---|
+| Bản thu Đại ca giao | Giữ lời/nhịp, dùng bản thu và cache đúng hash; không tự gọi TTS |
+| ElevenLabs API được phép | Kiểm quyền/model hiện có, dùng timestamps/alignment; không tự chuyển từ bản thu sang API |
+| OmniVoice/VoiceStudio/Kaggle được phép | Từng câu; Kaggle phải đọc [references/kaggle-voice.md](references/kaggle-voice.md), kiểm hàng đợi, khóa, tài nguyên riêng và provenance |
+| Giọng dự phòng | Theo phê duyệt dự án; hết credit không tự đổi giọng |
 
 Với Kaggle, ưu tiên agent tự chạy Run All trong editor, Quick Save kèm output và tải bằng CLI ghim đúng phiên bản vào thư mục run_id. Với T4 ×2, chia câu giữa hai worker và đối chiếu số câu từng GPU trong log. Xem [quy trình Kaggle](references/kaggle-voice.md).
 
-### 6. Hình
+Giữ authorization đã có cho đúng tập/giọng/nơi gửi mẫu, không hỏi lại trong cùng phạm vi. Sửa tài liệu không cấp phép tạo tiếng/upload mẫu mới.
 
-- Theo `STYLE.md`. Sau khi có treatment thì tải mã nguồn demo (`sh "$SKILL/scripts/setup.sh" demo <slug>`, ra `$LIB/styles/<slug>/demo/`) và học kỹ thuật từ đó: set, rig, shader, reading kit, mix. Không lấy câu chuyện, shot hay timeline của demo.
-- Trang phim đọc `out/cues.json` và `timeline.js`. Mọi mốc lấy từ cue, từ `T` trên lưới, hoặc từ hàm thời gian.
-- Bố cục tính từ `innerWidth` × `innerHeight`, không gõ cứng kích thước. Khổ dọc thì dựng lại bố cục, không thu nhỏ bản ngang. Giữ chữ và phụ đề trong vùng an toàn của khổ (`references/formats.md`). Ảnh thử render với `--size <SIZE>`.
-- Render style frame trước (`still.mjs`), ghép contact sheet, tự soát theo STYLE.md và `references/lessons.md`.
-- Có chế độ nháp (`?q=draft`) cho các vòng review (`references/setup.md`, phần tốc độ).
+Trong lúc chờ giọng có thể dựng nháp `estimated:true`. Bản cuối cần WAV thật, đối chiếu waveform/gap, `out/cues.json` có `estimated:false`. Với OmniVoice đọc `out/alignment-provenance.json`: mốc câu đo được nhưng mốc từ có thể nội suy; không gọi đó là forced alignment.
 
-### 7. Âm thanh
+`scripts/voice.mjs` vẫn nhận vị trí `VO`. Sinh `VO` từ offsets thực (công cụ `plan-vo.mjs` của tập chuẩn), không chép phách cố định từ `templates/timeline.js`. Overlap thì sửa mapping/cắt phụ đề theo nguồn thật, không tự dời câu một phách.
 
-`mix.py` (mẫu trong `examples/lai-kep/`):
+## 4. Hình và âm thanh
 
-- Nhạc gốc viết theo cue map, dùng **bảng màu âm của style**.
-- Foley từ `window.EV`: mỗi hành động có tiếng, đúng chất liệu.
-- Ít nhất 2 khoảng hút lặng trước 2 impact thiết kế.
-- Giọng nén trước, cao hơn nhạc khoảng 10 dB. Master −14 LUFS, true peak ≤ −1,2 dBTP.
+- Sau treatment mới đọc/tải demo. Giữ `render(t)` tất định, `READY`, `DUR`, `EV`, `TEXTS(t)`; mốc hình theo cue/timeline, không gõ thời điểm sự kiện rải rác trong scene.
+- Dựng đúng khổ; giữ tọa độ/font nhận diện. Soát bìa, thẻ cuối, chủ thể ở 50%, cả silhouette bàn tay. Đối chiếu sơ đồ giải phẫu/cơ cấu với hình nguồn.
+- Nhạc soạn mới theo cue map và bảng âm style, foley đúng vật liệu, hai khoảng hút lặng trước hai cú nhấn. Không gián đoạn giọng để đặt cú nhấn.
+- Giọng cao hơn nhạc khoảng 10 dB; master −14 LUFS, true peak ≤ −1,2 dBTP **trên MP4**. Luật đuôi/tiếng lát cắt/render: [references/video-studio.md](references/video-studio.md).
 
-### 8. Build
+## 5. Review, build và giao
 
-`templates/build.sh` là một lệnh chạy trọn: lịch, giọng, font, sự kiện, hình, mix, master, phụ đề, kiểm tra thời gian đọc, poster. Khổ hình lấy từ `SIZE` trong `timeline.js`. `SKIP_VIDEO=1` để chỉ làm lại phần tiếng; `SIZE=1080x1920` để làm thêm một phiên bản khổ khác. Chỉ render final **một lần**, ở cuối. Phim dài hoặc cảnh nặng: đọc mục "Render khung hình" trong `references/lessons.md` trước (lấy khung bằng đọc canvas, số luồng theo bộ nhớ cam kết, render theo khúc có thử lại, soát mọi mối nối).
+Đọc [references/review.md](references/review.md), [references/lessons.md](references/lessons.md). Trước render: PNG mỗi 1–2 giây theo giọng thật và quanh chuyển cảnh, xem từng ảnh; kiểm TEXTS mọi frame, glyph/font, camera, caption, cơ chế và nguồn tiếng. Không còn lỗi. Không tạo sẵn báo cáo đạt.
 
-### 9. Review và một vòng sửa
+Dùng build tập chuẩn phù hợp. `templates/build.sh` và `examples/lai-kep` là mẫu lịch sử, **không phải preset giao Video-Studio**: còn render/mux, poster, timeline cũ. Xuất cuối khi kiểm sạch; PNG → lossless yuv444p → mã hóa có tổn hao một lần theo style/luật dự án. Đo lại MP4 sau mux. Phim dài hoặc cảnh nặng: đọc mục "Render khung hình" trong `references/lessons.md` trước (lấy khung bằng đọc canvas, số luồng theo bộ nhớ cam kết, render theo khúc có thử lại, soát mọi mối nối).
 
-Làm theo `references/review.md`:
+Giao theo series: MP4, `cover.png`/`poster.jpg` khung 0, SRT Việt và Anh trong `captions/`, TREATMENT, FACTS, CREDITS, metadata, technical-review. Báo đường dẫn, độ dài, dung lượng, kiểm đã làm/giới hạn. Chưa có người nghe thì ghi **“chưa ai nghe kiểm”**; ASR không thay cho nghe kiểm.
 
-- Contact sheet toàn phim.
-- Điểm "nhảy" giữa các khung (tìm cú máy quá gấp).
-- `readcheck`, `ebur128`, `blackdetect`, soát phụ đề.
+## Chia việc khi được phép
 
-Gom mọi lỗi, sửa trong **một** lượt, kiểm lại một lần.
-
-### 10. Giao
-
-Trong `films/<tên>/`:
-
-- `<tên>.mp4` và `poster.jpg`.
-- `captions/<tên>.srt`. **Không bao giờ để cạnh file `.mp4`**: trình phát sẽ tự nạp và nhân đôi phụ đề đã in trong hình.
-- `TREATMENT.md`, `FACTS.md`, `CREDITS`, `build.sh`.
-
-Báo người dùng: file ở đâu, dài bao nhiêu, đã kiểm những gì, còn gì chưa kiểm (đặc biệt là âm thanh, vì agent không tự nghe được). Dặn họ **không xem thử trong lúc máy đang render** vì sẽ giật.
-
-## Chia việc
-
-Phim một cú máy liền (3D, một set) thì một agent dựng. Phim nhiều cảnh 2D thì boss viết storyboard và spec từng cảnh, worker code từng cảnh song song, có kit dùng chung. Spec bắt buộc ghi: cỡ chữ tối thiểu, danh sách chữ được dùng, trạng thái đầu cảnh trung tính, cấm số giây tuyệt đối. Kết quả thử nghiệm và cách giao cho agent khác (ví dụ GPT-6 Astra qua người dùng): `references/delegation.md`.
-
-## Luật cứng (bản đầy đủ: `references/lessons.md`)
-
-- Không để `.srt` cạnh `.mp4`.
-- Không gõ số giây tuyệt đối trong code hình. Cue làm tròn về khung hình.
-- Mỗi cú máy chuyển cảnh dài ít nhất 2 giây. Tìm cú quá gấp bằng điểm scene-score.
-- Chữ trên hình giữ ít nhất (số ký tự ÷ 15 + 1,5) giây. Phụ đề một dòng, giữ ít nhất max(1,8 giây; thời lượng đọc + 0,6 giây).
-- Hai vật so sánh phải nằm trọn trong khung. Nhãn và bảng không được đè lên nhau.
-- Chất liệu và màu của hai chuỗi số liệu phải phân biệt được ở kích thước thumbnail.
-- Kiểm quy ước công thức (góp đầu tháng hay cuối tháng) trước khi viết số vào lời đọc.
+Chỉ dùng agent khác khi yêu cầu/quy định áp dụng cho phép. [references/delegation.md](references/delegation.md) hướng dẫn spec, kit, review; không tự chia agent chỉ vì nhiều cảnh. Mọi agent cùng tài khoản Kaggle vẫn phải dùng khóa chung và kiểm hàng đợi.

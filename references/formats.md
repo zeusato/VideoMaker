@@ -1,5 +1,7 @@
 # Khổ hình và kích thước
 
+Bảng dưới là khởi điểm cho dự án mới, không thay tọa độ nhận diện đã chốt. Video-Studio dọc dùng phụ đề y 1428–1500, nội dung chính trên khoảng y 1410; xem SERIES và [video-studio.md](video-studio.md). Kiểm ở 50% và đúng font, không tự đổi khuôn vì bảng gợi ý.
+
 Khổ hình quyết định bố cục, cú máy, cỡ chữ và vị trí phụ đề. Vì vậy phải chốt nó **trong brief**, trước khi chọn style và viết treatment. Đổi khổ sau khi đã dựng hình gần như là làm lại phần hình.
 
 ## Câu hỏi trong brief

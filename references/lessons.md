@@ -6,7 +6,7 @@ Mỗi luật kèm lỗi đã gặp.
 
 1. **Không có số giây tuyệt đối trong code hình.** Một cảnh từng gõ cứng `OUT_END = 6.7`. Khi có giọng thật dài hơn, dòng xu tắt trước khi kịp chảy về. Mọi mốc phải suy từ cue, `T` trên lưới, hoặc `DUR`.
 2. **Cue làm tròn về khung hình.** Mốc 3,6 giây ở 24 fps rơi vào khung 86,4, nên ô "3,6s" trong contact sheet lấy nhầm khung trước cue, trông như hình bị trễ.
-3. **Giọng thật đọc chậm hơn ước lượng.** Ước 4,3 âm tiết/giây, thực tế 3,2–3,6. Luôn để `voice.mjs` kiểm tra chồng câu.
+3. **Timing theo giọng thật.** Thử nghiệm cũ ước 4,3 âm tiết/giây, thực tế 3,2–3,6; luồng OmniVoice mới dùng tham số khác. Không dời câu một phách để chữa overlap; sinh VO từ offsets thật và so gap/waveform liên tục.
 4. **Key máy quay phải theo thứ tự thời gian kể cả khi cue đổi.** Đặt key theo cue (`C.copper + .9`), không theo một mốc `T` cố định có thể nằm trước cue.
 
 ## Máy quay và bố cục
@@ -44,3 +44,17 @@ Mỗi luật kèm lỗi đã gặp.
 23. **Mọi khúc nối bằng `concat -c copy` phải cùng thiết lập x264.** `veryfast` dùng CABAC, `ultrafast` thì không; trộn hai loại trong một lần nối thì phần sau giải mã sai. Đổi preset thì render lại toàn bộ.
 24. **Dọn tiến trình render cũ trước khi chạy lại.** Phiên agent bị tắt giữa chừng để lại node, Chrome headless, ffmpeg còn sống giữ hàng GB bộ nhớ; bộ điều phối có vòng thử lại còn sống sẽ tự đẻ luồng mới. Tắt bộ điều phối trước, rồi node, rồi ffmpeg. Không tắt ffmpeg bằng lệnh chung khi đã có lượt render mới đang chạy (lệnh tắt chạy chậm có thể giết nhầm luồng mới).
 25. **Soát thành phẩm ở mọi mối nối.** Sau khi ghép, so khung MP4 với ảnh soát render riêng ở khung cuối và khung đầu của từng khúc, cộng các mốc rải đều; lệch trung bình > 3/255 là có vấn đề. Lần này nhờ bước này mới phát hiện cả lỗi trễ khung lẫn lỗi mất hình.
+
+26. **Truyền RGBA từ canvas về Node.** Khi renderer gửi khung qua `fetch`, bọc `ImageData.data.buffer` bằng `new Blob([data.buffer])` với `data` là mảng pixel. Tránh gửi cả mảng trực tiếp hoặc nén deflate trong trang. Với cảnh 2D nhiều hạt, bỏ `willReadFrequently: true` và tránh `shadowBlur` trên mảng lớn ở mỗi khung (Dấu vết nguyên tử, 02/12).
+
+## Bài học từ Video-Studio
+
+- **07/11, ct05:** không đặt đầu câu lên lưới nhạc hoặc thêm nghỉ theo phụ đề; đã từng làm bản thu khựng với gần 20 giây nghỉ dư.
+- **07/11, ct08:** AAC 192k làm true peak vọt sau nén; dùng 256k và đo MP4, không chỉ WAV.
+- **08/11:** tương tác và gag tùy nội dung, không phải chỉ tiêu.
+- **09/11, Kaggle dùng chung:** trước mỗi lượt lấy khóa OS, kiểm toàn tài khoản đủ trang và Active Events khi có trình duyệt; một tập một dataset/notebook/output, kiểm phiên/hash trước nhập tiếng. Không hủy lượt khác hoặc push thay job còn chờ. Chi tiết [kaggle-voice.md](kaggle-voice.md).
+- **09/11, dq04:** số gửi model phải bằng chữ, lexicon cho tên như 502. Nhịp mở đầu theo [voice.md](voice.md), cập nhật ngày 24/11. Whisper phải giữ “không”, điểm cao không bắt được mọi lỗi đọc số.
+- **09/11, lời Việt:** bỏ văn dịch, đọc thầm từng câu trước thu; số liệu/claim phải đúng FACTS.
+- **09/11, dq03:** tay phải rõ silhouette lòng bàn tay/ngón cái/nhóm ngón/cổ tay; không tái dùng ngón trần gây liên tưởng sai.
+- **09/11, provenance:** OmniVoice có WAV thật nhưng mốc từ vẫn có thể nội suy. Báo đúng phương pháp, không ghi đã forced-align/đã nghe khi chưa làm.
+- **15/11, Git:** giữ cả MP4 thành phẩm ngoài Git và Git LFS. Nhận diện, metadata, render và giao đủ bộ theo [video-studio.md](video-studio.md), luật nguồn ở AGENTS/SERIES.

@@ -1,10 +1,12 @@
 # Giúp người dùng chọn style
 
+Series/style đã chốt thì giữ nguyên và đọc kế hoạch series, không mở lại lượt chọn style. Với Bí mật đồ quen, §13 chốt Mid-century Cartoon thay đề xuất Risograph ở §8. Quy trình dưới đây dành cho brief chưa chọn style.
+
 lemo-opuscar có 66 style. Tên tiếng Anh như "Data Physicalization" hay "Isometric Picture Book" không giúp người dùng hình dung được gì. Vì vậy **luôn cho người dùng xem hình**, không chỉ đưa danh sách tên.
 
 ## Quy trình
 
-1. **Lọc trước, đưa danh sách ngắn sau.** Từ brief (chủ đề, ẩn dụ, nơi đăng, khổ hình, máy có GPU không, có tư liệu thật không), chọn ra 2–3 style. Mỗi style kèm **một câu lý do** gắn với chủ đề, ví dụ "tiền tích luỹ là vật đếm được, nên xếp thành tháp", không viết chung chung kiểu "đẹp, hiện đại".
+1. **Lọc trước, đưa danh sách ngắn sau.** Từ brief (chủ đề, ẩn dụ, nơi đăng, khổ hình, máy có GPU không, có tư liệu thật không), chọn danh sách ngắn. Với series mới hoặc đoạn thử của Lát cắt khoa học, đưa 3–4 style cho Đại ca chọn. Dự án khác có thể bắt đầu với 2–3. Mỗi style kèm **một câu lý do** gắn với chủ đề, ví dụ "tiền tích luỹ là vật đếm được, nên xếp thành tháp", không viết chung chung kiểu "đẹp, hiện đại".
 2. **Dựng trang chọn style** có danh sách ngắn ở trên cùng:
 
    ```sh
@@ -18,7 +20,7 @@ lemo-opuscar có 66 style. Tên tiếng Anh như "Data Physicalization" hay "Iso
    - Trong app Claude (desktop): mở bằng browser pane. Trang là file tĩnh, nên chạy một server tĩnh cho thư mục `films/` rồi mở `http://localhost:<port>/chon-style.html`.
    - Trong terminal: đưa đường dẫn tuyệt đối của file để người dùng mở bằng trình duyệt.
    - Không mở được gì: gửi link gallery chính thức <https://lemomo-ai.github.io/lemo-opuscar/>, kèm danh sách ngắn có slug.
-4. **Gửi trang cùng lượt hỏi brief**, không tách thành một lượt hỏi riêng: "chọn style trên trang này (mình gợi ý X vì…), hoặc để mình chọn". Người dùng trả lời brief và chọn style trong cùng một tin nhắn. Sau đó đọc `$LIB/styles/<slug>/STYLE.md`.
+4. **Gửi trang cùng lượt hỏi brief**, để người dùng có thể trả lời brief và chốt style trong cùng một tin nhắn. Với kênh Lát cắt khoa học, chờ Đại ca chọn trước khi dựng. Sau đó đọc `$LIB/styles/<slug>/STYLE.md`.
 
    Nếu câu trả lời brief làm đổi danh sách ngắn (ví dụ người dùng nói máy không có GPU, hay đổi sang khổ dọc), dựng lại trang với danh sách mới và gửi kèm đúng một câu hỏi: chọn style nào.
 
@@ -38,5 +40,5 @@ Người dùng đã nêu tên style ngay từ đầu thì bỏ qua trang này.
 
 - Danh sách style lấy trực tiếp từ `$LIB/styles/*/style.json`, nên thư viện thêm style thì trang tự có.
 - Tên, mô tả, công dụng tiếng Việt và nhãn 2D/3D nằm ở `references/styles-vi.json`. Style mới chưa có ở đó sẽ hiện bằng tiếng Anh, và script in ra tên các style còn thiếu: bổ sung vào file để lần sau có tiếng Việt. Nhãn 2D/3D xác định bằng cách xem demo có dùng three.js không.
-- Ảnh và phim tải từ trang gallery của thư viện (`lemomo-ai.github.io/lemo-opuscar/img/<slug>_0.jpg`, `/films/<slug>.mp4`). Bản sparse clone không có ảnh và phim, nên trang **cần mạng**.
+- Ảnh và phim tải từ trang gallery của thư viện (`lemomo-ai.github.io/lemo-opuscar/img/<slug>_0.jpg`, `lemo-opuscar-films/<slug>.mp4` (đổi chỗ 14/11/2026)). Bản sparse clone không có ảnh và phim, nên trang **cần mạng**.
 - Phim mẫu là phim của thư viện. Nói rõ với người dùng: video của họ giữ ngôn ngữ hình ảnh và âm thanh của style, nhưng câu chuyện, bố cục và cú máy sẽ khác (DIRECTOR yêu cầu khác demo ít nhất 4/6 yếu tố).
