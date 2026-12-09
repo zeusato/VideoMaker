@@ -58,3 +58,9 @@ Mỗi luật kèm lỗi đã gặp.
 - **09/11, dq03:** tay phải rõ silhouette lòng bàn tay/ngón cái/nhóm ngón/cổ tay; không tái dùng ngón trần gây liên tưởng sai.
 - **09/11, provenance:** OmniVoice có WAV thật nhưng mốc từ vẫn có thể nội suy. Báo đúng phương pháp, không ghi đã forced-align/đã nghe khi chưa làm.
 - **15/11, Git:** giữ cả MP4 thành phẩm ngoài Git và Git LFS. Nhận diện, metadata, render và giao đủ bộ theo [video-studio.md](video-studio.md), luật nguồn ở AGENTS/SERIES.
+
+## Phân phối và bìa video (13/11/2026)
+
+27. **Phân phối, lựa chọn xem và giữ người xem là các bước khác nhau.** Lần audit Lát cắt khoa học: YouTube Shorts có traffic từ feed nhưng nhiều người lướt; TikTok báo For You 0% dù công khai và Account check sạch. Không quy cả hai cho cùng một lỗi hashtag/thumbnail, cũng không gọi là shadowban khi thiếu bằng chứng. Quy trình và ca dữ liệu có ngày: [publishing-and-discovery.md](publishing-and-discovery.md).
+28. **Tiêu đề/thumbnail phải được kiểm tại nơi đang đăng.** Metadata local có thể khác bản live; view cao nhất không tự động là mẫu retention tốt nhất. Trend Google không phải volume YouTube; giờ đăng thử không phải giờ vàng. Mọi phương án mới cần đo hiệu quả, không hứa tăng CTR.
+29. **Poster/thumbnail cần quy trình tạo ảnh và kiểm riêng.** Theo yêu cầu Đại ca: Codex đọc và dùng skill imagegen; không áp công cụ Codex lên agent khác. Lần làm bốn bìa Hệ Mặt Trời phát hiện “CÒN” thành “CỒN”, sơ đồ Mộc Tinh có thể bị hiểu là lao vào Mặt Trời, ảnh sinh ra lệch nhẹ 16:9. Đã sửa có mục tiêu, xuất kích thước chuẩn và soát 320×180; bộ ảnh chưa có phép đo CTR. Quy trình: [posters-and-thumbnails.md](posters-and-thumbnails.md).

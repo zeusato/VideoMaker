@@ -1,10 +1,13 @@
 // Style picker: one HTML page with every lemo-opuscar style (frame, 720p demo film, what it suits, 2D or 3D),
 // the agent's shortlist for this film on top, filters, and a button that copies "Chọn style: <slug>" for the chat.
-// The list comes from $LIB/styles/*/style.json; Vietnamese names and lines from references/styles-vi.json.
+// The list comes from $LIB/styles/*/style.json, then the skill's own house styles ($SKILL/styles/*/style.json, e.g.
+// papercraft-diorama) and the user's kept styles (~/lemo-my-styles/*/style.json, lemo MY-STYLES.md); Vietnamese names
+// and lines from references/styles-vi.json. House and kept styles show a local frame and film, copied next to --out.
 // Frames and films stream from the library's gallery (lemomo-ai.github.io/lemo-opuscar): the page needs the internet.
 // Usage: node styles.mjs [--lib <LIB>] [--out films/chon-style.html] [--topic "…"] [--size 1080x1920]
 //                        [--pick "slug=lý do|slug=lý do"]
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,6 +29,24 @@ const styles = readdirSync(path.join(LIB, 'styles')).filter(s => !s.startsWith('
       material: ['Edit & Documentary', 'Evidence Films'].includes(j.category_en),
     };
   });
+// house styles shipped with this skill, then the user's own (lemo MY-STYLES.md), listed first
+const ASSETS = path.join(path.dirname(OUT), 'chon-style-assets');
+const local = (root, tag) => !existsSync(root) ? [] : readdirSync(root).filter(s => !s.startsWith('_') && existsSync(path.join(root, s, 'style.json')))
+  .map(s => {
+    const dir = path.join(root, s), j = JSON.parse(readFileSync(path.join(dir, 'style.json'), 'utf8')), v = vi.styles[s] || {};
+    const copy = (rel, ext) => { const f = rel && path.resolve(dir, rel); if (!f || !existsSync(f)) return '';
+      mkdirSync(ASSETS, { recursive: true }); copyFileSync(f, path.join(ASSETS, s + ext)); return 'chon-style-assets/' + s + ext; };
+    const cat = j.category_en || 'Materials & 3D';
+    return {
+      slug: s, en: j.en || s, vi: v.vi || j.en || s, cat: vi.categories[cat] || cat, catEn: cat, kind: v.kind || '?',
+      line: v.line || j.line || '', uses: v.uses || [].concat(j.uses || []).join(', '), film: j.film || '', dur: j.dur,
+      material: false, own: tag,
+      img: copy(j.preview || 'styleframe.jpg', '.jpg') || copy('test.jpg', '.jpg'), video: copy(j.film_file || 'test.mp4', '.mp4'),
+    };
+  });
+const own = [...local(path.join(SKILL, 'styles'), 'skill'), ...local(path.join(os.homedir(), 'lemo-my-styles'), 'mine')]
+  .filter(s => !styles.some(x => x.slug === s.slug));
+styles.unshift(...own);
 const bySlug = Object.fromEntries(styles.map(s => [s.slug, s]));
 const pick = (opt('--pick', '') || '').split('|').map(x => x.trim()).filter(Boolean).map(x => {
   const [slug, ...why] = x.split('='); return { slug: slug.trim(), why: why.join('=').trim() };
@@ -99,9 +120,9 @@ code{background:var(--chip);padding:2px 6px;border-radius:4px;font-size:13px}
 const D = JSON.parse(document.getElementById('data').textContent);
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const img = s => D.site + '/img/' + s.slug + '_0.jpg';
+const img = s => s.img || D.site + '/img/' + s.slug + '_0.jpg';
 const alt = s => 'https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/main/docs/frames/' + s.slug + '.jpg';
-const tags = s => '<span class="tag">' + esc(s.cat) + '</span>' +
+const tags = s => (s.own ? '<span class="tag k3">' + (s.own === 'skill' ? 'style riêng của skill' : 'style riêng của bạn') + '</span>' : '') + '<span class="tag">' + esc(s.cat) + '</span>' +
   (s.kind === '3d' ? '<span class="tag k3">3D · cần GPU</span>' : s.kind === '2d' ? '<span class="tag">2D</span>' : '') +
   (s.material ? '<span class="tag mat">cần tư liệu thật</span>' : '') +
   (s.dur ? '<span class="tag">mẫu ' + Math.round(s.dur) + ' giây</span>' : '');
@@ -133,11 +154,20 @@ document.addEventListener('click', e => { const c = e.target.closest('.card'); i
 function open(s) {
   cur = s; $('dName').textContent = s.vi; $('dEn').textContent = s.en + ' · phim mẫu "' + s.film + '"';
   $('dLine').textContent = s.line; $('dTags').innerHTML = tags(s) + '<span class="tag">hợp với: ' + esc(s.uses) + '</span>';
-  $('dCode').textContent = msg(s); const v = $('vid'); v.poster = img(s); v.src = D.films + '/' + s.slug + '.mp4';
+  $('dCode').textContent = msg(s);
+  const v = $('vid');
+  v.poster = img(s);
+  v.onerror = s.own ? null : () => {
+    v.onerror = null;
+    v.src = 'https://github.com/lemomo-ai/lemo-opuscar/releases/download/films/' + s.slug + '.mp4';
+    v.play().catch(() => {});
+  };
+  if (s.own && !s.video) v.removeAttribute('src');
+  else v.src = s.own ? s.video : D.films + '/' + s.slug + '.mp4';
   $('dlg').showModal(); v.play().catch(() => {});
 }
 const msg = s => 'Chọn style: ' + s.slug + ' (' + s.vi + ')';
-const shut = () => { const v = $('vid'); v.pause(); v.removeAttribute('src'); v.load(); $('dlg').close(); };
+const shut = () => { const v = $('vid'); v.onerror = null; v.pause(); v.removeAttribute('src'); v.load(); $('dlg').close(); };
 $('close').onclick = shut; $('dlg').addEventListener('cancel', e => { e.preventDefault(); shut(); });
 $('dlg').onclick = e => { if (e.target === $('dlg')) shut(); };
 $('choose').onclick = async () => {

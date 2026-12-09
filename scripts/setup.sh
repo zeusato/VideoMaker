@@ -14,6 +14,10 @@ SKILL=$(cd "$(dirname "$0")/.." && pwd)
 WS=$(pwd)
 LIB=${LIB:-$WS/vendor/lemo-opuscar}
 REPO=https://github.com/lemomo-ai/lemo-opuscar.git
+# the library is pinned to the commit every film so far was made with (scripts/lemo.ref), so every machine gets the
+# same engine; LEMO_REF=main (or another commit) follows upstream instead: test stills before moving the pin
+REF=${LEMO_REF:-$(grep -m1 -oE '^[0-9a-f]{7,40}' "$(cd "$(dirname "$0")" && pwd)/lemo.ref" 2>/dev/null)}
+REF=${REF:-main}
 . "$SKILL/scripts/env.sh"
 WIN=; case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) WIN=1 ;; esac
 
@@ -50,7 +54,7 @@ if [ "$(gitlib config --get lemo.managed 2>/dev/null)" = true ]; then   # a clon
   gitlib config --unset lemo.managed; gitlib config videoai.managed true
 fi
 if managed; then
-  if gitlib fetch --quiet --depth 1 origin main 2>/dev/null && gitlib reset --quiet --hard FETCH_HEAD; then sparse
+  if gitlib fetch --quiet --depth 1 origin "$REF" 2>/dev/null && gitlib reset --quiet --hard FETCH_HEAD; then sparse
   else echo "! could not update $LIB (offline?); using the local copy"; is_lib "$LIB" || sparse; fi
 elif ! is_lib "$LIB"; then
   [ -e "$LIB" ] && [ -n "$(ls -A "$LIB" 2>/dev/null)" ] && { echo "✗ $LIB exists but is not lemo-opuscar. Set LIB to another folder."; exit 1; }
@@ -58,9 +62,11 @@ elif ! is_lib "$LIB"; then
   mkdir -p "$(dirname "$LIB")"
   git clone --quiet --depth 1 --filter=blob:none --sparse --branch main "$REPO" "$LIB" || { rm -rf "$LIB"; echo "✗ download failed (offline?)"; exit 1; }
   gitlib config videoai.managed true
+  if [ "$REF" != main ]; then gitlib fetch --quiet --depth 1 origin "$REF" && gitlib reset --quiet --hard FETCH_HEAD     || { echo "✗ could not get lemo-opuscar $REF"; exit 1; }; fi
   sparse
 fi
 is_lib "$LIB" || { echo "✗ $LIB is incomplete: delete it and run setup.sh again"; exit 1; }
+echo "✓ lemo-opuscar $(gitlib rev-parse --short HEAD) (pin: $REF)"
 
 # Windows: python -m venv makes .venv/Scripts, the library calls .venv/bin/python; a two-line shim bridges them
 venv() {

@@ -1,0 +1,3 @@
+9eb7739a0fca4c6990fe966cb8b87b1930f7193a
+# lemo-opuscar commit that setup.sh installs (2026-11-10): every Lát cắt khoa học film so far was made on it.
+# Move it only after rendering stills of a current film on the new commit. LEMO_REF=main overrides it for one run.

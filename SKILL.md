@@ -13,6 +13,8 @@ Skill là lớp quy trình trên **lemo-opuscar**: tiếng Việt, giọng và t
 
 - Làm poster, ảnh bìa hoặc thumbnail theo [hướng dẫn hình bìa](references/posters-and-thumbnails.md). Riêng Codex dùng thêm skill `imagegen` cho ảnh raster.
 - Audit kênh, khảo sát xu hướng, tối ưu tiêu đề, lịch đăng hoặc lên khung mùa theo [hướng dẫn nghiên cứu và phát hành](references/publishing-and-discovery.md). Với yêu cầu chỉ liên quan đến phát hành, đi thẳng vào phần đó.
+- Với tập bám tin thời sự, đọc [quy trình làm phim thời sự](references/thoi-su.md) trước treatment để kiểm thời hạn dữ kiện, nguồn tư liệu và lời đọc.
+- Khi ghép tư liệu quan sát, ảnh lưu trữ hoặc cảnh Flow với đồ họa theo lời dẫn, đọc [Ảnh tham chiếu và đồ họa động](references/anh-tham-chieu-va-do-hoa-dong.md) trước khi chia cảnh, kể cả khi dựng lại từ voice có sẵn.
 - Khi dùng model bên ngoài để phản biện, đọc `docs/api-claude-gpt.md` trong workspace trước khi gửi nội dung theo phạm vi được phép.
 
 ## Đọc đúng bối cảnh trước
@@ -32,12 +34,13 @@ Skill là lớp quy trình trên **lemo-opuscar**: tiếng Việt, giọng và t
 
 ## 1. Chuẩn bị và brief
 
-Đọc [references/setup.md](references/setup.md). Workspace đã chạy được thì kiểm phần thiếu, không tự cập nhật vendor/cài lại toàn bộ mỗi tập. Workspace mới dùng `scripts/setup.sh`, `deps`, `assets` theo nhu cầu. Setup có thể reset clone do nó quản lý: không chạy lên vendor cần giữ nguyên. Cài công cụ hệ thống trong phạm vi đã được cho phép.
+Đọc [references/setup.md](references/setup.md). Workspace đã chạy được thì kiểm phần thiếu, không tự cập nhật vendor/cài lại toàn bộ mỗi tập. Workspace mới dùng `scripts/setup.sh`, `deps`, `assets` theo nhu cầu. Setup mặc định cài commit ghi trong `scripts/lemo.ref`. Setup có thể reset clone do nó quản lý: không chạy lên vendor cần giữ nguyên. Cài công cụ hệ thống trong phạm vi đã được cho phép.
 
 Đọc `$LIB/AGENTS.md`, `$LIB/DIRECTOR.md`, `$LIB/TECHNIQUE.md` và [references/lemo-opuscar.md](references/lemo-opuscar.md). Gom thông tin còn thiếu trong một lượt brief: chủ đề/thông điệp, nơi đăng/khổ, nội dung/nguồn, thời lượng, style, giọng được phép, GPU khi cần 3D, duyệt storyboard. Không hỏi lại điều đã có trong series/phiên làm việc.
 
 - Khổ và vùng an toàn: [references/formats.md](references/formats.md); ghi `SIZE`, `FPS` vào timeline.
 - Style đã chốt thì giữ nguyên. Series mới hoặc đoạn thử của kênh chưa chốt style thì mở trang có 3–4 phương án kèm lý do và chờ Đại ca chọn. Công cụ và tiêu chí nằm ở [references/styles.md](references/styles.md), dùng `scripts/styles.mjs` gợi ý theo ẩn dụ; đọc **toàn bộ** `styles/<slug>/STYLE.md`, gồm Pitfalls.
+- Trang chọn style còn có các style đi kèm skill và style người dùng lưu ở `~/lemo-my-styles/`. Với style đi kèm, đọc `$SKILL/styles/<slug>/STYLE.md` rồi học kỹ thuật từ template và bộ nghề tương ứng. Riêng [papercraft-diorama](styles/papercraft-diorama/STYLE.md) cần GPU; dùng `node "$SKILL/scripts/papercraft.mjs" init <thư-mục-code>` để khởi tạo từ `vendor/papercraft/` cục bộ.
 - Độ dài theo nội dung/brief. Riêng Video-Studio: Short dọc 1–3 phút cả đuôi, phim dài 16:9 từ 8 phút. Ước lượng theo tốc độ từng vai trước khi xin duyệt. Short dẫn về Long thường gọn trong 60–90 giây.
 - Key trong biến môi trường/`.env`; không in giá trị, không commit. Không chạy API tạo tiếng chỉ để kiểm skill.
 
@@ -85,7 +88,7 @@ Trong lúc chờ giọng có thể dựng nháp `estimated:true`. Bản cuối c
 
 Dùng build tập chuẩn phù hợp. `templates/build.sh` và `examples/lai-kep` là mẫu lịch sử, **không phải preset giao Video-Studio**: còn render/mux, poster, timeline cũ. Xuất cuối khi kiểm sạch; PNG → lossless yuv444p → mã hóa có tổn hao một lần theo style/luật dự án. Đo lại MP4 sau mux. Phim dài hoặc cảnh nặng: đọc mục "Render khung hình" trong `references/lessons.md` trước (lấy khung bằng đọc canvas, số luồng theo bộ nhớ cam kết, render theo khúc có thử lại, soát mọi mối nối).
 
-Giao theo series: MP4, `cover.png`/`poster.jpg` khung 0, SRT Việt và Anh trong `captions/`, TREATMENT, FACTS, CREDITS, metadata, technical-review. Báo đường dẫn, độ dài, dung lượng, kiểm đã làm/giới hạn. Chưa có người nghe thì ghi **“chưa ai nghe kiểm”**; ASR không thay cho nghe kiểm.
+Giao theo series: MP4, `cover.png`/`poster.jpg` khung 0, SRT Việt và Anh trong `captions/`, TREATMENT, FACTS, CREDITS, metadata, technical-review. Nếu giao thumbnail quảng bá riêng, lưu master, bản đăng có phiên bản, prompt hoặc manifest và ảnh kiểm cỡ nhỏ theo [hướng dẫn hình bìa](references/posters-and-thumbnails.md). Báo đường dẫn, độ dài, dung lượng, kiểm đã làm/giới hạn. Chưa có người nghe thì ghi **“chưa ai nghe kiểm”**; ASR không thay cho nghe kiểm.
 
 ## Chia việc khi được phép
 
