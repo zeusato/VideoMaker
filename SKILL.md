@@ -16,6 +16,7 @@ Bộ skill này là lớp quy trình đặt trên thư viện **lemo-opuscar** (
 Luật dự án/series và yêu cầu của Đại ca được ưu tiên trước các mặc định của skill. Độ dài, giọng, nhận diện và style đã chốt không được tự đổi theo một ví dụ trong skill.
 
 - **Sản xuất hoặc dựng lại phim:** đi theo quy trình dựng bên dưới; khi đến ảnh bìa, đọc thêm [references/posters-and-thumbnails.md](references/posters-and-thumbnails.md).
+- **Khi dùng ảnh Flow Agent hoặc ImageGen trong style đã chọn:** đọc [Ảnh tham chiếu và đồ họa động](references/anh-tham-chieu-va-do-hoa-dong.md) trước khi chia cảnh và tạo ảnh. Áp dụng cả khi dựng lại từ kịch bản và voice có sẵn.
 - **Chỉ tạo/chỉnh poster, ảnh bìa hoặc thumbnail:** đọc [references/posters-and-thumbnails.md](references/posters-and-thumbnails.md); bỏ các bước cài engine, TTS, dựng nhạc và render phim không liên quan. **Riêng Codex phải đọc và dùng skill imagegen, ưu tiên công cụ tạo ảnh tích hợp.** Quy định công cụ này không áp đặt lên agent khác.
 - **Audit kênh, nghiên cứu trend, lịch đăng, tiêu đề hoặc metadata:** đọc [references/publishing-and-discovery.md](references/publishing-and-discovery.md). Đo trước khi kết luận; tách dữ kiện, giả thuyết và phép thử. Tạo bìa hoặc audit không tự bao gồm quyền thay bài trên nền tảng.
 - **Video bám tin thời sự (series Khoa học thời sự hoặc tương tự):** đọc thêm [references/thoi-su.md](references/thoi-su.md) trước khi viết treatment: chọn tin, dữ kiện có hạn dùng, số liệu trên hình, tư liệu sạch giấy phép, lời đọc hai lớp.
@@ -113,6 +114,7 @@ Với Kaggle, ưu tiên agent tự chạy Run All trong editor, Quick Save kèm 
 
 ### 6. Hình
 
+- Có thể kết hợp cảnh dựng bằng code với [ảnh tham chiếu và lớp đồ họa động](references/anh-tham-chieu-va-do-hoa-dong.md) trong cùng một tập. Khi viết prompt và ghép ảnh, bám bảng màu, chất liệu, bố cục và chuyển động của style đã chốt. Dùng kỹ thuật này cho một cảnh, một nhóm cảnh hoặc cả phim tùy nội dung.
 - Theo `STYLE.md`. Style riêng của skill không có demo trong `$LIB`: học từ `vendor/<bộ nghề>/` và `template/` của style. Với style lemo: sau khi có treatment thì tải mã nguồn demo (`sh "$SKILL/scripts/setup.sh" demo <slug>`, ra `$LIB/styles/<slug>/demo/`) và học kỹ thuật từ đó: set, rig, shader, reading kit, mix. Không lấy câu chuyện, shot hay timeline của demo.
 - Trang phim đọc `out/cues.json` và `timeline.js`. Mọi mốc lấy từ cue, từ `T` trên lưới, hoặc từ hàm thời gian.
 - Bố cục tính từ `innerWidth` × `innerHeight`, không gõ cứng kích thước. Khổ dọc thì dựng lại bố cục, không thu nhỏ bản ngang. Giữ chữ và phụ đề trong vùng an toàn của khổ (`references/formats.md`). Ảnh thử render với `--size <SIZE>`.
