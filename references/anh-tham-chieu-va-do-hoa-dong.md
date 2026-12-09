@@ -2,11 +2,19 @@
 
 Ảnh tham chiếu là một kỹ thuật dựng có thể kết hợp với các style sẵn có cho cả Short và phim dài. Chọn từng cảnh mà ảnh giúp người xem nhận ra chất liệu, thấy cấu trúc hoặc theo dõi một thay đổi. Ví dụ, trong một tập risograph, có thể tạo ảnh vật thể theo bảng mực và chất giấy của tập, rồi dùng code vẽ mũi tên theo lời đọc. Các cảnh khác vẫn có thể dựng hoàn toàn bằng code. Khi thử cách dựng này trên tập đã có, dùng kịch bản, bản tiếng và timeline đã duyệt để so hiệu quả hình ảnh.
 
+## Chọn đúng hình cho từng câu kể
+
+Khi câu chuyện đi tới một phát hiện đã quan sát được, tìm ảnh hoặc phép đo gốc ghi đúng đối tượng và thời điểm ấy. Với hai lần quan sát, căn cùng vùng trời bằng các vật mốc cố định, giữ cùng tỉ lệ và cách hiển thị. Cho khán giả đủ thời gian tìm thấy thay đổi. Lưu nguồn, ngày quan sát và cách xử lý vào FACTS/CREDITS.
+
+Dựng trước một khung ở kích thước điện thoại. Nếu chỉ còn vài chục pixel chứa thông tin, dùng trường rộng có độ phân giải tốt làm nền, khoanh vùng cần tìm và nối nó với ô chi tiết vừa đủ nhìn. Dùng vạch hoặc vòng xuất hiện theo câu để mắt theo được đúng đối tượng. Phóng toàn màn khi bản gốc còn đủ chi tiết cho góc đó.
+
+Mỗi lần quay lại một ảnh, xác định điều mới khán giả có thể nhìn ra. Khi lời chuyển sang một ví dụ quen thuộc, cắt sang chính đồ vật, địa điểm hoặc hành động trong ví dụ. Chẳng hạn sau khi đếm đủ bốn chấm sáng trên ảnh Hubble, câu kể về đèn đường có thể đưa người xem xuống phố, rồi mới trở lại bầu trời khi cần so dấu vết. Chọn số ảnh và thời gian giữ hình theo lượng thông tin cần đọc ở từng nhịp.
+
 ## Chia cảnh theo điều người xem cần thấy
 
 - Đánh dấu trong lời đọc lúc nào cần thấy toàn vật, chi tiết nào giải thích cơ chế và khi nào cần đối chứng. Chọn ảnh theo các mốc đó. Số ảnh tùy nội dung. Tạo thêm góc cận hoặc trạng thái trung gian khi người xem khó theo kịp một bước thay đổi.
-- Giao Flow Agent tạo từng ảnh riêng. Chọn một ảnh chuẩn cho vật liệu, ánh sáng và đạo cụ. Khi tiếp cảnh, gửi thêm ảnh liền trước và nói rõ điểm nào phải giữ, điểm nào cần đổi. Tải bản gốc của từng ảnh được chọn. Nếu hai trạng thái nằm trong cùng một chồng ảnh trên Flow, chọn từng phiên bản trong History trước khi tải.
-- Dành chỗ cho phụ đề và chỉ dẫn ngay từ prompt. Lắp chữ, mũi tên, thông số và biểu đồ bằng code theo cue của giọng. Ghi nguồn cho số liệu và giữ cách thể hiện định tính với hình minh họa chưa có phép đo.
+- Dùng Flow Agent tạo ảnh tĩnh hoặc cảnh điện ảnh theo nhu cầu của lời kể. Với cảnh động có tính phí, xem giá hiển thị của chế độ đang chọn, để số đầu ra **×1** và xem kết quả trước khi đặt lượt sau. Với ảnh tĩnh, tạo thêm góc và trạng thái khi câu chuyện cần. Chọn một ảnh chuẩn cho vật liệu, ánh sáng và đạo cụ. Khi tiếp cảnh, gửi thêm ảnh liền trước và nói rõ điểm nào phải giữ, điểm nào cần đổi. Tải bản gốc của từng ảnh được chọn. Nếu hai trạng thái nằm trong cùng một chồng ảnh trên Flow, chọn từng phiên bản trong History trước khi tải.
+- Ưu tiên hình mà người xem nhận ra ngay. Ảnh tư liệu và cảnh điện ảnh có thể giữ chất ảnh riêng khi kết hợp với Blueprint hoặc bản khắc đồng. Dẫn nhận diện bằng bố cục, chữ và màu nhấn của series. Với phim dùng Flow trong ruột phim, thiết kế bìa riêng bằng ImageGen theo mẫu nhận diện và wordmark kênh đã duyệt. Dành chỗ cho phụ đề và chỉ dẫn ngay từ prompt. Lắp chữ, mũi tên, thông số và biểu đồ bằng code theo cue của giọng. Ghi nguồn cho số liệu và giữ cách thể hiện định tính với hình minh họa chưa có phép đo.
 
 ## Đi từ vật thật vào chi tiết
 
