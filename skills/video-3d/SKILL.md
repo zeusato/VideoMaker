@@ -39,4 +39,13 @@ Nếu đã có thiết kế đạt yêu cầu, dùng thẳng và chỉ bổ sung
 5. **Tách thế giới khỏi máy quay.** Giữ vị trí, vận tốc, mục tiêu nhìn và thời gian trong hệ tọa độ phù hợp. Đóng băng thời điểm, đổi camera 90° rồi so tọa độ và tiếp xúc. Cho phép chữ, hiệu ứng màn hình và vật luôn hướng về máy khi có chủ đích. Đổi góc máy không được tự đổi đường bay của bướm hay đường truyền tia sáng.
 6. **Lưu trước khi bàn giao hoặc dọn tệp.** Đưa mô hình công phu có thể dùng lại vào kho dự án. Lưu ảnh thiết kế đã chốt, hình so sánh 2D/3D và tư liệu được phép lưu cùng nguồn chỉnh sửa, mã tạo hình, rig, vật liệu, phụ thuộc, ảnh xem trước và bản xuất. Tách nguồn khỏi bản giảm lưới hoặc cố định tư thế. Ghi đơn vị, trục, mốc gốc, kích thước, nguồn, giấy phép, phiên bản công cụ và giới hạn theo đầu ra. Kiểm mở lại từ kho, cập nhật mục lục, ghi phần chưa kiểm trên phần mềm đích. Cải tiến bằng phiên bản mới, giữ đường dẫn bản cũ. Không đưa dữ liệu riêng của dự án vào thư mục cài skill.
 
+### Khớp cơ khí và chuyển động từ thư viện
+
+- **Tách cụm theo trục thật.** Đặt tâm xoay tại ổ trục. Gắn cứng từng mảnh vào xương phù hợp, kiểm ở tư thế nghỉ và một tư thế khác. Giữ chiều dài đốt, tách xoay dọc cẳng tay khỏi gập khuỷu. Kiểm cả chiều gập, lòng bàn tay, trục nắm đấm và khoảng hở của phụ kiện ở góc trước, ngang và trên cao. Dùng cùng góc máy để so hai dáng.
+- **Căn nguồn trước khi chuyển.** Đo tư thế nghỉ của đích, kể cả góc gập đã có sẵn. Ánh xạ theo chức năng, truyền độ xoay tương đối trong hệ cha sau khi đổi trục. Giữ một nguồn dịch chuyển gốc. Thử một chi, một bước có chuyển tải rồi mới ghép động tác toàn thân. Giải lại tiếp xúc theo tỉ lệ đích. Giữ nguyên quan hệ tay–đạo cụ trong pha nắm.
+- **Kiểm trên rig đích.** Ghi riêng ba kết quả gồm kiểm tư thế tĩnh, chuyển clip thật và phát lại bản đã bake. Chỉ xác nhận chuyển mocap khi có tệp nguồn, bảng ánh xạ và đoạn chạy trên rig đích. Đo trượt, lún, độ dài và góc bằng [công cụ Blender](../../references/kiem-chuyen-dong-blender.md). Kiểm thêm chiều gập, xoắn, giáp lồng sâu và đường quét của đạo cụ giữa các khung. Hình chiếu hông trong vùng đỡ chỉ là phép kiểm hình học.
+- [Lạc Phong v005](../../examples/lac-phong/README.md) có hai dáng đã kiểm, lệnh kiểm lại và danh sách thử chuyển động còn mở. Phân biệt IK dùng lúc tạo dáng với điều khiển IK đang hoạt động trong cảnh.
+
+### Công cụ và kiểm tệp
+
 Khi đổi máy hoặc chọn bộ dựng cho bối cảnh phức tạp, game hay ứng dụng 3D, [kiểm cấu hình, bản cài và cách tải Unreal Engine](references/unreal.md). Nếu phù hợp, có thể dùng Unreal Editor qua Python và xuất cảnh bằng Movie Render Queue. Không suy cấu hình máy mới từ máy đã thử trước đó. Khi kiểm GLB hoặc STL đơn, dùng [hướng dẫn kiểm tệp](references/asset-check.md).

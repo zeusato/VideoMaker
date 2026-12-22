@@ -2,6 +2,8 @@
 
 Dùng cho đoạn liên tục, không cắt máy hay thay rig giữa chừng. Xem [cách chọn mốc giải phẫu](giai-phau-va-chuyen-dong.md). Hai công cụ cục bộ dùng NumPy có sẵn trong Blender. Không cần mạng, không cài add-on và không thay đổi file nguồn.
 
+Với nhân vật cơ khí có giáp và đạo cụ, xem [bài thử Lạc Phong](../examples/lac-phong/README.md). Báo riêng kết quả đo trên nguồn, trên rig đích và sau khi bake. Hai trạng thái tĩnh không cho biết đường khớp đi qua giữa chúng.
+
 ## Lấy mẫu đúng
 
 1. Mở bản làm việc riêng. Nếu nhập BVH, bật cập nhật fps theo tệp trong cảnh trống để đo ở tốc độ gốc. Ví dụ Python trong Blender 4.5 với BVH trục Y hướng lên, quay về −Z, đã xác định hệ số kích thước `scale` và đường dẫn tuyệt đối `path`.
