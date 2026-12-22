@@ -2,6 +2,12 @@
 
 Mỗi luật kèm lỗi đã gặp.
 
+## Động tác có lực từ chân và hông · Lạc Phong 06 · 22/12/2026
+
+Ở bản đầu, nhân vật đứng hai chân ngang vai suốt nhát chém. Khi thêm bước phải, bàn tay và chuôi kiếm lại xuyên giáp gối. Dựng chân trụ, chuyển hông và quỹ đạo đạo cụ cùng nhau. Kể cả khi bàn tay đã khớp cán, kiểm lại đường quét lúc hạ người và lúc thu. Xem [các lỗi thường gặp và cách xử lý](video-to-motion.md#khi-động-tác-nhìn-thiếu-lực-hoặc-bị-trượt).
+
+Nếu chỉ có tên động tác, chủ động tìm tư liệu phù hợp. Chọn cách bước, xoay hoặc đứng trụ theo tình huống. Đo lại lúc chạm sàn sau khi làm mượt và xuất. Trong bài này, chân trượt nhẹ giữa hai khung dù từng khung nguyên đạt. Giải cả tư thế ở 120 mẫu/giây cho cảnh 60 fps đã xử lý lỗi đó.
+
 <a id="nhay-hinh"></a>
 ## Nháy hình và nhảy phụ đề ở mối nối · 21/12/2026
 

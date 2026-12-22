@@ -1,6 +1,6 @@
 ---
 name: video-3d
-description: Phân luồng và tạo tài sản 3D dùng chung cho video-ai. Dùng khi cần dựng, sửa, kiểm hoặc chuyển mô hình giữa trình chiếu, in 3D, phim khoa học, game và ứng dụng tương tác.
+description: Thiết kế nhân vật 2D nhiều góc, dựng mô hình, gắn xương, lắp chuyển động và kiểm tài sản 3D dùng chung cho video-ai. Dùng khi cần dựng, sửa, kiểm hoặc chuyển mô hình giữa trình chiếu, in 3D, phim khoa học, game và ứng dụng tương tác.
 ---
 
 # Tạo hình 3D trong video-ai
@@ -10,6 +10,7 @@ Chọn theo thứ người dùng sẽ nhận. Đọc nhánh phù hợp ngay cả
 | Kết quả mong muốn | Nhánh cần đọc | Phép thử quyết định |
 |---|---|---|
 | Vật thể GLB, mẫu trình chiếu, mẫu in | [static-3d](static-3d/SKILL.md) | Mở lại đúng vật liệu và kích thước. Nếu in, kiểm riêng trong phần mềm cắt lớp. |
+| Nhân vật để tạo dáng, gắn xương hoặc làm thư viện hành động | [Tạo hình](references/character-design.md) và [rig, pose và clip](references/rigid-motion.md) | Tái tạo được dáng mặc định, kiểm tiếp xúc và mở lại clip độc lập. |
 | Cảnh quay, phim giải thích, hoạt hình | [science-video-3d](science-video-3d/SKILL.md) | Cơ chế đúng, nhìn ra hiện tượng ở góc phim và khớp thời gian. |
 | Tài sản có thể chơi, nhân vật, vật thể phá hủy, môi trường game | [game-3d](game-3d/SKILL.md) | Chạy trong engine đích, thử va chạm, điều khiển và chi phí mỗi khung. |
 | Trình xem 360°, cắt lớp, tháo lắp, điều chỉnh tham số, học liệu | [interactive-3d](interactive-3d/SKILL.md) | Thao tác được trên thiết bị đích, hoàn tác và đặt lại đúng trạng thái. |
@@ -22,7 +23,9 @@ Ví dụ, “xuất GLB động cơ để nhúng” đi nhánh tĩnh nếu chỉ
 
 ### Chốt tạo hình 2D trước khi dựng 3D
 
-Áp dụng cho cả bốn nhánh khi sáng tạo mới hoặc thay đổi ngoại hình. Theo [ví dụ của OpenAI, mục From concept art to animated characters](https://openai.com/index/next-generation-game-development/), lấy ảnh 2D làm mẫu cho mô hình 3D, dùng mô hình đã kiểm để làm chuyển động, sau đó mới thêm hiệu ứng. Quy trình kiểm dưới đây dành cho dự án này.
+Áp dụng cho mọi nhánh khi sáng tạo mới hoặc thay đổi ngoại hình. Theo [ví dụ của OpenAI, mục From concept art to animated characters](https://openai.com/index/next-generation-game-development/), lấy ảnh 2D làm mẫu cho mô hình 3D, dùng mô hình đã kiểm để làm chuyển động, sau đó mới thêm hiệu ứng. Quy trình kiểm dưới đây dành cho dự án này.
+
+Với nhân vật, kể cả khi chỉ làm ảnh để chờ duyệt, đọc [bộ ảnh nhiều góc và cách kiểm hình học](references/character-design.md). Giữ phạm vi mới nhất của từng chi tiết. Khi chỉ thiết kế 2D, dừng trước bước dựng lưới.
 
 1. **Tìm căn cứ.** Xem tài sản sẵn có, ảnh thật, bản vẽ và clip chuyển động hợp lệ. Ghi kích thước, cấu trúc, điểm nhận dạng và góc người xem sẽ thấy. Với sinh vật và máy móc, đối chiếu giải phẫu hoặc cơ chế bằng nguồn tin cậy. Ảnh sinh bằng AI có thể sai cả khớp lẫn tỉ lệ.
 2. **Hoàn thiện ảnh chủ thể.** Khi chưa có mẫu đủ rõ, dùng `imagegen` tạo ảnh thiết kế 2D trước khi viết mã dựng hình hoặc tạo lưới. Ưu tiên toàn thân hoặc toàn vật ở góc 3/4, tư thế dễ đọc, nền đơn giản và ánh sáng đủ thấy chất liệu. Xem ảnh thật sự, chỉnh lặp trên cùng mẫu đến khi dáng, tỉ lệ, gương mặt, cấu tạo, phụ kiện và bề mặt thuyết phục. Ảnh chọn bối cảnh hay phong cách phim chưa đủ nếu chủ thể còn nhỏ hoặc bị che. Giữ lựa chọn phong cách Đại ca đã chốt theo [quy trình phim](../../SKILL.md).
@@ -41,10 +44,12 @@ Nếu đã có thiết kế đạt yêu cầu, dùng thẳng và chỉ bổ sung
 
 ### Khớp cơ khí và chuyển động từ thư viện
 
+- **Khi có clip mẫu hoặc chỉ có tên hành động**, xem [quy trình đo chuyển động từ video](../../references/video-to-motion.md). Tự tìm nguồn phù hợp, tách nhịp và điểm tiếp xúc, lắp lên rig rồi kiểm bằng chuyển động thật của model. Ghi rõ phần nào suy ra từ một góc quay.
+
 - **Tách cụm theo trục thật.** Đặt tâm xoay tại ổ trục. Gắn cứng từng mảnh vào xương phù hợp, kiểm ở tư thế nghỉ và một tư thế khác. Giữ chiều dài đốt, tách xoay dọc cẳng tay khỏi gập khuỷu. Kiểm cả chiều gập, lòng bàn tay, trục nắm đấm và khoảng hở của phụ kiện ở góc trước, ngang và trên cao. Dùng cùng góc máy để so hai dáng.
 - **Căn nguồn trước khi chuyển.** Đo tư thế nghỉ của đích, kể cả góc gập đã có sẵn. Ánh xạ theo chức năng, truyền độ xoay tương đối trong hệ cha sau khi đổi trục. Giữ một nguồn dịch chuyển gốc. Thử một chi, một bước có chuyển tải rồi mới ghép động tác toàn thân. Giải lại tiếp xúc theo tỉ lệ đích. Giữ nguyên quan hệ tay–đạo cụ trong pha nắm.
 - **Kiểm trên rig đích.** Ghi riêng ba kết quả gồm kiểm tư thế tĩnh, chuyển clip thật và phát lại bản đã bake. Chỉ xác nhận chuyển mocap khi có tệp nguồn, bảng ánh xạ và đoạn chạy trên rig đích. Đo trượt, lún, độ dài và góc bằng [công cụ Blender](../../references/kiem-chuyen-dong-blender.md). Kiểm thêm chiều gập, xoắn, giáp lồng sâu và đường quét của đạo cụ giữa các khung. Hình chiếu hông trong vùng đỡ chỉ là phép kiểm hình học.
-- [Lạc Phong v005](../../examples/lac-phong/README.md) có hai dáng đã kiểm, lệnh kiểm lại và danh sách thử chuyển động còn mở. Phân biệt IK dùng lúc tạo dáng với điều khiển IK đang hoạt động trong cảnh.
+- Khi cần lắp xương hoặc dùng lại động tác, đọc [rig cụm cứng, tiếp xúc và quán tính](references/rigid-motion.md). Có mẫu lệnh [kiểm trực tiếp bản song kiếm Lạc Phong 06](../../examples/lac-phong/README.md). Phân biệt IK tính lúc tạo dáng với điều khiển IK đang hoạt động trong cảnh.
 
 ### Công cụ và kiểm tệp
 
