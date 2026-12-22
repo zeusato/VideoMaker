@@ -79,14 +79,21 @@ Trong lúc chờ giọng có thể dựng nháp `estimated:true`. Bản cuối c
 
 - Sau treatment mới đọc/tải demo. Giữ `render(t)` tất định, `READY`, `DUR`, `EV`, `TEXTS(t)`; mốc hình theo cue/timeline, không gõ thời điểm sự kiện rải rác trong scene.
 - Dựng đúng khổ; giữ tọa độ/font nhận diện. Soát bìa, thẻ cuối, chủ thể ở 50%, cả silhouette bàn tay. Đối chiếu sơ đồ giải phẫu/cơ cấu với hình nguồn.
-- Nhạc soạn mới theo cue map và bảng âm style, foley đúng vật liệu, hai khoảng hút lặng trước hai cú nhấn. Không gián đoạn giọng để đặt cú nhấn.
+- Với cảnh 3D hoặc cảnh có nhiều lớp âm thanh, đọc [Dựng cảnh 3D và phối âm theo góc máy](references/canh-3d-va-am-thanh.md). Soát vân vật liệu ở cận cảnh và toàn cảnh khi máy chạy. Chọn điểm nghe và ghi mốc chung cho hình, tiếng.
+- Nhạc soạn mới theo cue map và bảng âm style, foley đúng vật liệu, hai khoảng hút lặng trước hai cú nhấn. Hạ chọn lọc các lớp che tiếng chính, giữ nền liên tục khi cảnh còn tiếp diễn. Không gián đoạn giọng để đặt cú nhấn.
 - Giọng cao hơn nhạc khoảng 10 dB; master −14 LUFS, true peak ≤ −1,2 dBTP **trên MP4**. Luật đuôi/tiếng lát cắt/render: [references/video-studio.md](references/video-studio.md).
 
 ## 5. Review, build và giao
 
 Đọc [references/review.md](references/review.md), [references/lessons.md](references/lessons.md). Trước render: PNG mỗi 1–2 giây theo giọng thật và quanh chuyển cảnh, xem từng ảnh; kiểm TEXTS mọi frame, glyph/font, camera, caption, cơ chế và nguồn tiếng. Không còn lỗi. Không tạo sẵn báo cáo đạt.
 
-Dùng build tập chuẩn phù hợp. `templates/build.sh` và `examples/lai-kep` là mẫu lịch sử, **không phải preset giao Video-Studio**: còn render/mux, poster, timeline cũ. Xuất cuối khi kiểm sạch; PNG → lossless yuv444p → mã hóa có tổn hao một lần theo style/luật dự án. Đo lại MP4 sau mux. Phim dài hoặc cảnh nặng: đọc mục "Render khung hình" trong `references/lessons.md` trước (lấy khung bằng đọc canvas, số luồng theo bộ nhớ cam kết, render theo khúc có thử lại, soát mọi mối nối).
+**Kiểm mọi mối nối trên MP4 cuối, cả Long và Short.** Theo [quy trình chống nháy hình và nhảy phụ đề](references/review.md#kiem-moi-noi), quét cả hai phía của điểm cắt, kể cả cảnh giữ lại. Với câu đang hiện qua điểm cắt, so cả dải chữ trước và sau. Còn cảnh thừa, hòa hình cũ hoặc chữ đổi dòng thì sửa và kiểm lại trước khi giao.
+
+**Phim 3D dựng bằng ModernGL hoặc Blender như *Dấu vết vũ trụ* giữ nguyên [quy trình của tập chuẩn](references/canh-3d-va-am-thanh.md#xuat-3d).** Với ModernGL, tiếp tục dựng hình trên GPU, đọc khung RGB và chuyển cho FFmpeg mã hóa bằng libx264. Không áp QP 14/10, không tự chuyển sang mã hóa GPU trực tiếp hoặc thêm bước nén H.265. Quy tắc này áp dụng cho cả phim dài và Short.
+
+**Mặc định dùng [seek2mp4](references/seek2mp4.md) cho HTML/Canvas/WebGL/Three.js cục bộ tương thích.** Đọc hướng dẫn và chạy `scripts/seek2mp4.mjs`. Dùng **QP 14 mặc định, QP 10 cho trọn cảnh nhiều chi tiết**. Đánh dấu khoảng khung trước khi xuất. Giữ đồng hồ phim liên tục qua mọi lần đổi QP. Ghép hình và thêm âm thanh bằng `-c:v copy`, kiểm bản sau mux.
+
+Giữ build của tập chuẩn cho nguồn khác hoặc khi dự án cần trung gian không tổn hao, GPU không tương thích hay bản thử không qua kiểm tra. Đường dự phòng cho canvas dùng PNG → lossless yuv444p → mã hóa có tổn hao một lần theo luật dự án. Với phim dài và cảnh nặng, đọc mục “Render khung hình” trong `references/lessons.md`. `templates/build.sh` và `examples/lai-kep` là mẫu lịch sử.
 
 Giao theo series: MP4, `cover.png`/`poster.jpg` khung 0, SRT Việt và Anh trong `captions/`, TREATMENT, FACTS, CREDITS, metadata, technical-review. Nếu giao thumbnail quảng bá riêng, lưu master, bản đăng có phiên bản, prompt hoặc manifest và ảnh kiểm cỡ nhỏ theo [hướng dẫn hình bìa](references/posters-and-thumbnails.md). Báo đường dẫn, độ dài, dung lượng, kiểm đã làm/giới hạn. Chưa có người nghe thì ghi **“chưa ai nghe kiểm”**; ASR không thay cho nghe kiểm.
 

@@ -2,6 +2,17 @@
 
 Mỗi luật kèm lỗi đã gặp.
 
+<a id="nhay-hinh"></a>
+## Nháy hình và nhảy phụ đề ở mối nối · 21/12/2026
+
+Đại ca phát hiện ở Dấu vết vũ trụ 05, giây 24–25. Bản ghép cắt khỏi nhẫn 3D tại khung 596, làm nhà giả kim từ cảnh cũ lóe lên trước đôi tay. Cảnh cũ vẫn mang đuôi hòa hình. Kiểm riêng phần 3D đã bỏ sót lỗi. Dựng chiếc nhẫn tới hết khung 604, cắt thẳng sang tay ở khung 605 (25,208 giây tại 24 fps) và giữ nguyên tiếng.
+
+Câu “Những nguyên tử vàng trong chiếc nhẫn…” cũng nhảy từ hai dòng sang một dòng vì lớp 3D dùng xuống dòng trong SRT, còn ảnh cũ đã in chữ một dòng. Khớp cả ngắt dòng lẫn đường chân chữ suốt câu. Mỗi khổ có mẫu riêng. Không lấy tọa độ của tập 05 làm mặc định cho series khác.
+
+Ở sáu Short tập 07–09, bản thử dùng chữ 43 px và đường chân chữ ở hàng 1.480. Khung gốc lại dùng 45 px và hàng 1.483. Khi thu nhỏ để xem bảng cảnh, hai bản gần như giống nhau. Cần trích đúng kích thước gốc, thử khớp nét chữ của cùng một câu và kiểm nền, nhất là với câu dài nhất. Đo lại khi đổi nguồn dựng, kể cả trong cùng một series.
+
+Dùng [quy trình kiểm mối nối](review.md#kiem-moi-noi) trước dựng và sau khi ghép. Giữ bằng chứng ảnh của cả vùng hình và vùng chữ.
+
 ## Thời gian và timeline
 
 1. **Không có số giây tuyệt đối trong code hình.** Một cảnh từng gõ cứng `OUT_END = 6.7`. Khi có giọng thật dài hơn, dòng xu tắt trước khi kịp chảy về. Mọi mốc phải suy từ cue, `T` trên lưới, hoặc `DUR`.
@@ -36,6 +47,8 @@ Mỗi luật kèm lỗi đã gặp.
 18. **Kiểm quyền của API trước khi hứa tự động hoá.** Gói Free của ElevenLabs chặn giọng Voice Library qua API.
 
 ## Render khung hình (đo trên Windows, phim 16:9 dài 8 phút, 14.651 khung, 12/11/2026)
+
+Với HTML có thể nhảy tới từng khung chính xác, ưu tiên [seek2mp4](seek2mp4.md) ở QP 14 và QP 10 cho cảnh nhiều chi tiết. Giữ các bước soát ảnh, kiểm tài nguyên và đối chiếu mối nối. Mục 19 hướng dẫn lấy ảnh kiểm và xuất bằng đường dự phòng.
 
 19. **Lấy khung bằng cách đọc thẳng canvas, không chụp màn hình.** `page.screenshot` PNG mất 0,8–2 s mỗi khung, nhiều khi lâu hơn bước vẽ. Chụp qua CDP (`Page.captureScreenshot`, kể cả `optimizeForSpeed`) nhanh gấp 6–10 lần nhưng lấy ảnh từ compositor, nên **có thể trả khung cũ**: khung đầu mỗi đoạn ra trang trắng, chỗ cắt cảnh trễ 1–3 khung. Cách đúng: trong `page.evaluate` gọi `render(t)` rồi `getImageData` của chính canvas, trả base64 (khoảng 0,1 s), đẩy vào ffmpeg `-f rawvideo -pix_fmt rgba -s WxH`. Đo lại khớp ảnh soát 0,4/255.
 20. **Số luồng render bị giới hạn bởi bộ nhớ cam kết của Windows, không phải số lõi CPU.** Mỗi Chrome headless của cảnh nặng (nhiều sprite độ phân giải cao) chiếm 1,5–3 GB cam kết. Vượt trần thì canvas không xin được bộ nhớ và **vẽ ra trống mà không báo lỗi** (mất cả mảng hình), hoặc node báo "Committing semi space failed", CDP báo "Unable to capture screenshot". Trước khi render, xem `Get-Counter '\Memory\Committed Bytes','\Memory\Commit Limit'` rồi chọn số luồng = khoảng trống ÷ 3 GB.

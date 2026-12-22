@@ -28,6 +28,8 @@ Cảnh nước thấm ở DQ13 là mẫu cho kiểu chuyển trạng thái này.
 
 ## Chuyển ảnh êm theo giọng
 
+Khi chèn cảnh vào phim đã dựng, làm sạch hai biên nguồn theo [quy trình kiểm mối nối](review.md#kiem-moi-noi). Nếu đoạn cũ có sẵn chuyển cảnh, cắt ở khung sạch và nối trực tiếp khi hợp nhịp. Chỉ áp dụng cách hòa ảnh dưới đây cho hai nguồn sạch.
+
 Khi thay cả ảnh, mặc định hòa chồng nhẹ hai cảnh (crossfade). Ở 24 fps có thể thử 4–8 khung rồi chỉnh theo độ chênh sáng và nhịp lời. Đặt tâm chuyển ở cue, giữ voice liên tục và dựng phụ đề phía trên lớp chuyển cảnh. Với hai ảnh khác nhau nhiều về hình hoặc tỷ lệ, dùng vùng phóng mở từ điểm neo hoặc chuyển nét tại chi tiết đang được nói tới. Tránh chớp trắng, khung đen xen giữa và bóng đôi quanh chủ thể. Xem lại từng mối nối ở tốc độ thật trên khung cỡ điện thoại.
 
 ## Tự động làm sạch logo Gemini trước khi ghép

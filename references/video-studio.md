@@ -4,7 +4,7 @@ Cho kênh **Lát cắt khoa học**, đối chiếu AGENTS.md ngày 08/12/2026. 
 
 ## Nguồn phải đọc
 
-Gốc máy này `D:/Dev/Video-Studio`; skill `D:/Dev/Video AI/video-ai-skill`.
+Lấy gốc dự án từ workspace có `AGENTS.md` và thư mục skill từ `SKILL.md` đang dùng. Trên máy đã kiểm ngày 21/12/2026, hai thư mục này lần lượt là `D:/Quyetnm/Dev/VideoStudio` và `D:/Quyetnm/Dev/VideoMaker`.
 
 1. `AGENTS.md`, `branding/NHAN-DIEN-KENH.md` (Cố định).
 2. `films/<series>/SERIES-*.md`: Khuôn dựng chung, Metadata và mục chốt về sau.
@@ -33,7 +33,9 @@ Gốc máy này `D:/Dev/Video-Studio`; skill `D:/Dev/Video AI/video-ai-skill`.
 - Risograph khi áp dụng: giấy trơn, một mảng đặc/shot; tối đa hai bản mực/vùng, một tint; khối tint ≥0,4 hoặc knock-out, nét ≥18 px, nhãn ≥42 px; không tint nhạt kín khung. Không áp bảng mực riso lên Mid-century Cartoon.
 - Máy chuyển ít nhất hai giây, không quyết lại từng frame, không zoom đổi chiều. Khuỷu tay bẻ ra ngoài, tay thả gần thẳng, bàn tay ngang hông.
 - Với series lai 3D PBR và 2D Graphite, cộng thời lượng theo shot, tính cả 3D lồng HUD. Long nhắm 45–55% 3D, mỗi chuỗi 2D tối đa khoảng 60–75 giây. Short cần ít nhất 45% 3D, mỗi chuỗi 2D tối đa 25 giây. Dùng chuyển động để thể hiện cơ chế.
-- PNG → `libx264 -crf 0 -pix_fmt yuv444p`; giao một lần `-preset slow -crf 19..20 -tune grain -pix_fmt yuv420p`, AAC 256k. Không thêm grain mux; hình/hạt 12 fps, lệch bản in cố định shot khi style áp dụng. Mục tiêu dưới 20 MB/90 giây, đo thực tế.
+- Với phim 3D ModernGL hoặc Blender, giữ [cách xuất của tập chuẩn](canh-3d-va-am-thanh.md#xuat-3d). *Dấu vết vũ trụ* tiếp tục dùng ModernGL → RGB → FFmpeg/libx264.
+- Với HTML/Canvas/WebGL tương thích, dùng [seek2mp4](seek2mp4.md) ở QP 14, QP 10 cho cảnh nhiều chi tiết. Khi nối đoạn và thêm tiếng, giữ nguyên video bằng `-c:v copy`. Nếu vượt mục tiêu dung lượng, báo số đo và giữ mức QP đã duyệt.
+- Đường dự phòng dùng PNG → `libx264 -crf 0 -pix_fmt yuv444p`; giao một lần `-preset slow -crf 19..20 -tune grain -pix_fmt yuv420p`, AAC 256k. Không thêm grain mux; hình/hạt 12 fps, lệch bản in cố định shot khi style áp dụng. Mục tiêu dưới 20 MB/90 giây, đo thực tế.
 - Nhạc mới, foley đúng vật liệu, hai khoảng hút lặng; giọng hơn nhạc khoảng 10 dB, master −14 LUFS, true peak ≤−1,2 dBTP **đo MP4**.
 - Tiếng lát cắt `branding/sound/lat-cat.wav`; thiếu thì `films/Co the ban/Code/ct03/out/lat-cat.wav`, không tự soạn lại.
 - Sau “Đây là Lát cắt khoa học.”, thêm dòng riêng “Hãy đăng ký kênh để biết thêm nhiều kiến thức thú vị.” Tính đuôi từ cuối lời mời đăng ký theo định dạng, dọc khoảng hai giây, phim dài YouTube 5,5 giây, chương ghép 2,2 giây; nhạc tắt hẳn cuối.
