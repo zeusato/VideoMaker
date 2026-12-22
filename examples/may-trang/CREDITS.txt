@@ -1,0 +1,23 @@
+MÂY TRẮNG • Đồng cỏ nắng muộn
+
+Dựng hình, chuyển động và âm nhạc cho đoạn thử của Lát cắt khoa học. Không lời.
+
+Tỉ lệ tham khảo từ sơ đồ Berger Blanc Suisse, tiêu chuẩn FCI 347
+https://www.fci.be/nomenclature/standards/347g01-en.pdf
+Pha bước và tiếp xúc bàn chân
+https://vanat.ahc.umn.edu/gaits/walk.html
+
+Nguồn chuyển động gốc dùng để chuyển sang xương đích
+https://github.com/Tencent-RoboticsX/lifelike-agility-and-play/tree/cc9eaa9e79b35f1dd03983f28b669365098e30a5/data/raw_mocap_data
+dog_quad_walk_001.bvh, dog_quad_run_001.bvh
+Copyright (C) 2024 THL A29 Limited, a Tencent company. All rights reserved.
+Xem LICENSE-motion.txt đi kèm. Mốc vào và tốc độ của từng cảnh có trong motion.py. Đã đổi trục, chuyển khớp, hiệu chỉnh điểm tì, thêm diễn xuất đầu, mắt, tai, hàm và đuôi. Tệp Blender dùng chuyển động đã xử lý.
+
+Nền trời CC0 của Poly Haven
+https://polyhaven.com/a/kloppenheim_06_puresky
+Lưới da, lông, bướm, thảm cỏ, hoa, cây và núi dựng riêng bằng Python và GLSL.
+
+Nhạc soạn trong score.py, dùng mẫu CC0 của Versilian Studios, phát qua lemo-opuscar
+https://github.com/sgossner/VSCO-2-CE
+https://github.com/sgossner/VCSL
+Tiếng gió, chim, thở và bước chân tổng hợp cho phim.

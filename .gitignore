@@ -22,3 +22,4 @@ node_modules/
 
 # small pipeline-test clips of the skill's own styles
 !styles/*/pipeline-test.mp4
+!examples/may-trang/so-sanh.mp4

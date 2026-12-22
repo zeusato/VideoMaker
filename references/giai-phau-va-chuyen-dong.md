@@ -58,6 +58,18 @@ Từ *Mây trắng*, 22/12/2026. Chân trụ có thể đứng yên trong khi ph
 
 Nếu lỗi có ngay ở tư thế nghỉ, sửa hình khối trước. Nếu lỗi xuất hiện khi xoay một khớp, kiểm tâm xoay, trọng số và biến dạng bù. Nếu chỉ có sau khi phủ lông, kiểm hướng mọc và chiều dài sợi. Lưu khung lỗi cùng hai khung kề, so trước và sau ở cùng tư thế, ống kính và ánh sáng. Với nhân vật khác, chọn vùng cần giữ hình và khớp có khả năng kéo nhầm theo cấu tạo của loài.
 
+### Hành vi và chuyển động theo đà
+
+Trước khi gắn xương, xem mẫu thật của loài trong đúng hoàn cảnh, kể cả lúc đứng yên. Đánh dấu tai, đuôi, môi, lưỡi, mí mắt, lông dài, da chùng, mào, vây hoặc cánh tùy loài. Với mỗi phần thấy rõ trên phim, ghi điểm neo, phần điều khiển chủ động, phần mềm đi theo, giới hạn va chạm và lúc trở lại tư thế nghỉ. Một bộ phận có thể vừa chủ động vừa chịu quán tính.
+
+1. **Diễn theo nguyên nhân.** Viết một câu theo thứ tự kích thích → phát hiện → phản ứng → ổn định. Chọn dấu hiệu phù hợp với góc máy. Có thể nghe trước khi quay đầu, khựng lại khi ngửi hoặc chớp mắt khi vật đến sát. Xem nhiều tín hiệu cùng lúc trước khi suy đoán trạng thái. Giữ khoảng yên có chủ đích.
+2. **Dẫn động từ gốc.** Xương điều khiển đặt hướng ở gốc. Truyền thay đổi dọc chuỗi, giữ chiều dài từng đốt, giới hạn độ cong, tính độ trễ và dập dao động. Dùng gia tốc của điểm neo và tốc độ đổi hướng làm đầu vào. Kiểm quán tính lúc khởi động, đổi hướng, phanh và dừng. Đuôi đang vẫy có thể ngưng khi tập trung, tai dựng còn chuyển động ở gốc, lưỡi phải thu kịp khi khép hàm.
+3. **Khớp hình với tiếng.** Dùng chung mốc cho tai và tiếng động, mũi và tiếng hít, hàm và tiếng thở. Giảm tiếng theo khoảng cách. Tránh buộc mọi bộ phận cùng dao động một nhịp hoặc thêm tiếng cho mọi cử động.
+4. **Tính trước từ thời gian thật.** Lưu trạng thái theo giây cho từng đoạn liên tục. Nếu chỉ cắt đổi góc máy giữa một hành động, giữ pha và vận tốc. Nếu đổi bản ghi hoặc nhảy thời gian, khởi tạo lại hay chạy đệm khi cần. Tua ngẫu nhiên phải cho cùng tư thế. Kiểm riêng bản xuất và bản Blender nếu dùng hai bộ dựng.
+5. **Duyệt bằng mắt.** So đoạn trước và sau ở tốc độ thật, rồi chậm một nửa, cùng góc và tỉ lệ khi có thể. Nếu đuôi chỉ quét theo chiều sâu, thử góc ba phần tư trước khi tăng biên độ. Xem chỗ đuôi chạm đất, tai xuyên đầu, lưỡi kẹt răng, mí mắt còn lộ tròng. Giữ nguyên dáng chính khi thử tắt lớp phụ và kiểm lại chân trụ.
+
+[Ca thực hành Mây trắng](../examples/may-trang/README.md) có clip đối chiếu, mốc diễn, mã tính chuyển động và phép thử độc lập. Khi đổi loài, thay cả tập tính, hình thể lẫn thông số.
+
 ## 4. Chọn nguồn và cách chuyển động lên nhân vật
 
 - **Có bản ghi chuyển động (mocap).** [CMU bản BVH](https://github.com/una-dinosauria/cmu-mocap) có [mục lục hành động](https://github.com/una-dinosauria/cmu-mocap/blob/master/cmu-mocap-index-text.txt). Thử đối chiếu `07_01` và `09_01`. Với chó, xem [Lifelike Agility, thư mục raw_mocap_data](https://github.com/Tencent-RoboticsX/lifelike-agility-and-play/tree/master/data/raw_mocap_data). Kiểm từng tệp vì đầu clip có thể là tư thế căn xương, đoạn đứng chờ hoặc đổi hướng. Xem kỹ quyền dùng bản gốc và bản chuyển đổi. [LAFAN1](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) ghi CC BY-NC-ND 4.0, không mặc định lấy làm chuyển động phái sinh cho kênh.

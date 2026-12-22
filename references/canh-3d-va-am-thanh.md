@@ -1,5 +1,7 @@
 # Dựng cảnh 3D và phối âm theo góc máy
 
+Khi làm mô hình hoặc chọn bộ dựng, đi từ [video-3d](../skills/video-3d/SKILL.md) để tra kho dùng chung và chọn nhánh theo đầu ra.
+
 Đọc phần liên quan khi dựng cảnh 3D, thiết kế tiếng môi trường hoặc sửa một đoạn nghe chưa hợp lý.
 
 <a id="xuat-3d"></a>

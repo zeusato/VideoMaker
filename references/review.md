@@ -16,6 +16,7 @@ Luật repo/series ưu tiên. Với Video-Studio, đọc [video-studio.md](video
 - Silhouette tay, khuỷu tay và hình cơ cấu/giải phẫu đúng; đối chiếu hình nguồn và pha chuyển động, không chỉ nhãn minh họa.
 - Với [người và sinh vật](giai-phau-va-chuyen-dong.md), so pha chuyển tải với mẫu thật ở tốc độ gốc. Xem góc ngang và góc phim, kiểm biến dạng da, chân trụ, tay bám, đổi IK/FK và đầu cuối vòng lặp. [Đo lại sau bake](kiem-chuyen-dong-blender.md) khi dùng Blender. Ghi các mốc thiếu hoặc chưa kiểm.
 - Với [thú bốn chân có mõm và môi](giai-phau-va-chuyen-dong.md#thú-bốn-chân-có-mõm-và-môi), kiểm riêng ngực khi vươn từng chân và khóe miệng khi khép, hé, mở hàm. So da trần với bản phủ lông ở cùng tư thế. Kết quả đo chân trụ không thay thế hai lượt xem này.
+- Với nhân vật sống, [so hành vi và độ trễ](giai-phau-va-chuyen-dong.md#hành-vi-và-chuyển-động-theo-đà) ở tốc độ thật và chậm. Kiểm phần mềm ở lúc đảo chiều và dừng, phản ứng trước kích thích, tiếp xúc và đồng bộ với tiếng. Nếu khó nhận ra chuyển động ở góc cuối, xem lại máy quay và độ tương phản trước khi phóng đại cử động.
 - Mỗi cú máy ít nhất hai giây, không zoom đảo chiều, không để vật so sánh lọt khung.
 - Dọc Video-Studio: phụ đề một dòng y 1428–1500, nội dung chính trên khoảng y 1410. Chia phụ đề nếu dài, không thêm nghỉ để đủ thời gian đọc.
 - Báo cáo/font audit/manifest ảnh phải khớp hash nguồn hiện tại; sửa nguồn sau review thì chạy lại các kiểm phụ thuộc. Không tạo sẵn báo cáo đạt.
