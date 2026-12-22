@@ -12,6 +12,10 @@
 - Giữ mã thử chia sẻ texture với D3D11 và mã hóa trực tiếp bằng Quick Sync trong thư mục nghiên cứu. Không dùng seek2mp4 hay QP 14/10 cho các cảnh này. Chỉ nén thêm H.265 khi Đại ca yêu cầu riêng và giữ nguyên bản gốc.
 - Cảnh vẽ trực tiếp trong trình duyệt bằng HTML/Canvas/WebGL/Three.js tương thích vẫn theo [quy trình seek2mp4](seek2mp4.md). Sau khi ghép, [kiểm hình và phụ đề ở mọi mối nối](review.md#kiem-moi-noi).
 
+## Nhân vật có chuyển động
+
+Đọc [Giải phẫu và chuyển động](giai-phau-va-chuyen-dong.md) từ lúc đặt khớp. Kiểm chuyển tải, bàn chân, tay cầm và đường đi của đầu trước khi phủ vật liệu. Với Blender, [đo trên rig đã tính ràng buộc](kiem-chuyen-dong-blender.md) và so với hình sau biến dạng. Khi đổi tỉ lệ hoặc đổi rig, kiểm lại thời điểm chạm dùng cho tiếng.
+
 ## Từ kết cấu đến chất liệu
 
 - Chọn một chi tiết để kiểm ở ba góc. Toàn cảnh phải thấy hình khối và phân biệt được vật liệu. Góc xiên phải thấy chỗ gồ, lõm, bờ sứt và độ bóng. Khi máy chạy ngang, vân phải bám vật, còn phản chiếu thay đổi theo hướng nhìn. Kiểm lại ở kích thước xem thực tế sau nén.

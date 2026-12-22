@@ -1,6 +1,6 @@
 ---
 name: video-ai
-description: Sản xuất và sửa video bằng code với lemo-opuscar, lời Việt, giọng, phụ đề, nhạc và foley, từ kịch bản đến MP4. Dùng khi dựng hoặc sửa Long/Short, làm bìa, chuẩn bị phát hành hay audit kênh Lát cắt khoa học. Hỗ trợ bản thu ElevenLabs và luồng OmniVoice/VoiceStudio/Kaggle đã được cho phép; đọc luật dự án trước khi chọn giọng hoặc dựng.
+description: Sản xuất và sửa video bằng code với lemo-opuscar, lời Việt, giọng, phụ đề, nhạc và foley, từ kịch bản đến MP4. Dùng cả khi dựng và sửa chuyển động người, động vật hoặc sinh vật bằng rig, IK hay mocap. Dùng khi dựng hoặc sửa Long/Short, làm bìa, chuẩn bị phát hành hay audit kênh Lát cắt khoa học. Hỗ trợ bản thu ElevenLabs và luồng OmniVoice/VoiceStudio/Kaggle đã được cho phép; đọc luật dự án trước khi chọn giọng hoặc dựng.
 ---
 
 # Video AI — từ yêu cầu tới video thành phẩm
@@ -15,6 +15,7 @@ Skill là lớp quy trình trên **lemo-opuscar**: tiếng Việt, giọng và t
 - Audit kênh, khảo sát xu hướng, tối ưu tiêu đề, lịch đăng hoặc lên khung mùa theo [hướng dẫn nghiên cứu và phát hành](references/publishing-and-discovery.md). Với yêu cầu chỉ liên quan đến phát hành, đi thẳng vào phần đó.
 - Với tập bám tin thời sự, đọc [quy trình làm phim thời sự](references/thoi-su.md) trước treatment để kiểm thời hạn dữ kiện, nguồn tư liệu và lời đọc.
 - Khi ghép tư liệu quan sát, ảnh lưu trữ hoặc cảnh Flow với đồ họa theo lời dẫn, đọc [Ảnh tham chiếu và đồ họa động](references/anh-tham-chieu-va-do-hoa-dong.md) trước khi chia cảnh, kể cả khi dựng lại từ voice có sẵn.
+- Khi tạo hình hoặc làm chuyển động người, động vật, sinh vật hay nhân vật có khớp, đọc [Giải phẫu và chuyển động](references/giai-phau-va-chuyen-dong.md) trước khi chia cảnh hoặc gắn xương. Tìm mẫu chuyển động thật, xác định điểm chịu lực và thử động tác ở máy cố định. Với thú bốn chân, thử riêng từng chi và hàm trên da trần trước khi phủ lông. Với Blender, dùng [cách đo tiếp xúc và kiểm khớp](references/kiem-chuyen-dong-blender.md) khi cần kiểm trượt, xuyên nền, gập hoặc đổi tỉ lệ.
 - Khi dùng model bên ngoài để phản biện, đọc `docs/api-claude-gpt.md` trong workspace trước khi gửi nội dung theo phạm vi được phép.
 
 ## Đọc đúng bối cảnh trước
