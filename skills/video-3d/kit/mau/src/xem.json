@@ -1,0 +1,25 @@
+{
+ "phu_de": "mẫu thử của bộ công cụ, cao 12 m",
+ "mac": "00 Nghỉ",
+ "giap": ["I", "Ie", "X", "Xe", "G", "Ge", "A"],
+ "lop": [["Giáo", ["VB12_Giao"]], ["Vải", ["VB12_Vai"]]],
+ "thuoc": [-5.5, -0.5],
+ "nguoi": [[-1.9, 2.6, 0.5], [1.7, 3.0, 2.9]],
+ "nhan": {"cam": "Giáo trong tay"},
+ "goc_nhin": [
+  ["Toàn thân", [-9, 4.5, 30], [-0.6, 6.6, 0], 27],
+  ["Chính diện", [0, 6, 34], [-0.4, 6.6, 0], 24],
+  ["Bên phải", [-34, 6, 0], [0, 6.6, 0], 24],
+  ["Sau lưng", [9, 7, -31], [-0.4, 6.6, 0], 26],
+  ["Từ dưới đất nhìn lên", [-3, 1.6, 10], [-0.2, 6.2, 0], 74, true],
+  ["Đầu và ngực", [-2.6, 10.6, 8], [0, 10, 0], 34],
+  ["Tay cầm giáo", [-6.5, 6.6, 6], [-2.6, 5.9, 0.4], 30],
+  ["Gối và bàn chân", [-6, 2.4, 8], [-0.8, 2, 0], 36],
+  ["Vải", [4, 3.5, 9], [0, 4.6, 0.4], 34]
+ ],
+ "khop": [
+  ["Thân và đầu", [["Spine", "Lưng"], ["Chest", "Ngực"], ["Neck", "Cổ"], ["Head", "Đầu"]]],
+  ["Tay", [["Clavicle", "Đòn vai"], ["UpperArm", "Cánh tay", {"x": "Trước, sau", "z": "Giơ ngang"}], ["Forearm", "Khuỷu"], ["ForearmRoll", "Cẳng tay"], ["Hand", "Cổ tay"], ["nam", "Nắm tay", {"x": "Bốn ngón"}]]],
+  ["Chân", [["Thigh", "Đùi", {"x": "Trước, sau", "z": "Dạng, khép"}], ["Shin", "Gối"], ["Foot", "Cổ chân"], ["Toe", "Mũi chân"]]]
+ ]
+}

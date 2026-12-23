@@ -8,6 +8,8 @@
 - Video-Studio đã có phim dọc, nhiều cảnh, khuôn series, render PNG/lossless, review ảnh dày/TEXTS, AAC256 và kiểm MP4. Không còn đúng khi nói “chưa dựng phim dọc nào”.
 - Luồng OmniVoice/VoiceStudio/Kaggle từng câu, lexicon/pace, guard khóa/hàng đợi ở bộ Bí mật đồ quen. Runner riêng dq05 có receipt/hash; đọc giới hạn thực trong references/kaggle-voice.md.
 
+- Bộ công cụ dựng mecha `skills/video-3d/kit` (23/12/2026): đã dựng trọn một mecha 49 m và mẫu nhỏ 12 m đi kèm, từ ảnh ba góc tới GLB, tệp Blender và trình xem ngoại tuyến. Chạy trên Windows 11, Blender 4.5.10.
+
 ## Giới hạn còn lại
 
 - `scripts/voice.mjs` vẫn đặt câu theo VO: Video-Studio sinh VO theo offsets thật bằng tooling từng tập; không dùng VO mẫu theo phách.

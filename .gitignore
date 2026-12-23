@@ -18,6 +18,7 @@
 *.wav
 *.mp3
 node_modules/
+__pycache__/
 .venv/
 
 # small pipeline-test clips of the skill's own styles
